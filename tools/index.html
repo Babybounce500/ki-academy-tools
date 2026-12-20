@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KI-Academy Tools – Mind Map A/B-Test</title>
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#111418;color:#f8f9fa;margin:0;padding:2rem;}
+  main{max-width:960px;margin:0 auto;}
+  h1{font-size:1.6rem;}
+  .intro{color:#adb5bd;max-width:70ch;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2rem;}
+  .card{background:#1a1d23;border:1px solid #2a2f38;border-radius:12px;padding:1.5rem;}
+  .card h2{margin-top:0;font-size:1.2rem;}
+  .tag{display:inline-block;font-size:.75rem;padding:.2rem .6rem;border-radius:20px;background:#5a3ec8;color:#fff;margin-bottom:.8rem;}
+  .tag.b{background:#00e0ff;color:#000;}
+  ul{padding-left:1.2rem;color:#ced4da;line-height:1.7;}
+  a.btn{display:inline-block;margin-top:1rem;background:#5a3ec8;color:#fff;text-decoration:none;padding:.6rem 1.2rem;border-radius:8px;}
+  .card.b a.btn{background:#00e0ff;color:#000;}
+  footer{margin-top:2.5rem;color:#868e96;font-size:.85rem;}
+</style>
+</head>
+<body>
+<main>
+  <h1>Mind-Map-Generator – A/B-Test</h1>
+  <p class="intro">Zwei bereinigte Varianten desselben Tools aus den Drafts. Teste beide und sag mir, welche Basis wir für den Kurs verwenden: <strong>A</strong> (Cytoscape.js, mehr Grafik-Interaktion) oder <strong>B</strong> (SVG, Editor und Exporte weiter entwickelt).</p>
+  <div class="grid">
+    <section class="card">
+      <span class="tag">Variante A</span>
+      <h2>Cytoscape.js</h2>
+      <ul>
+        <li>6 Graph-Layouts (u. a. Cose, Circle, Concentric)</li>
+        <li>Knotensuche und Highlight</li>
+        <li>Bubble-Editor: Knoten und Kanten anlegen, bearbeiten, löschen</li>
+        <li>PNG-Export, Fullscreen</li>
+      </ul>
+      <a class="btn" href="mindmap-a.html">Variante A testen</a>
+    </section>
+    <section class="card b">
+      <span class="tag b">Variante B</span>
+      <h2>SVG-Radial-Baum</h2>
+      <ul>
+        <li>JSON-Schema-generierte Struktur</li>
+        <li>Editor: Drag &amp; Drop, Inline-Text, +/- Buttons</li>
+        <li>4 Exporte: PNG, SVG, JSON, Markdown</li>
+        <li>localStorage-Bibliothek</li>
+      </ul>
+      <a class="btn" href="mindmap-b.html">Variante B testen</a>
+    </section>
+  </div>
+  <footer>KI-Academy Tools – API-Anbindung wird in einem späteren Schritt überarbeitet. Bitte keine personenbezogenen Daten als Thema eingeben.</footer>
+</main>
+</body>
+</html>

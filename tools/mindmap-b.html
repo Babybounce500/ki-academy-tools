@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mindmap-Generator</title>
+<style>
+  :root {
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 48px;
+    --text-muted: #64748b;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --radius-lg: 12px;
+    --accent: #2563eb;
+    --text: #1a1a1a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background: #f8fafc; color: var(--text); }
+  .page-wrap { max-width: 1100px; margin: 0 auto; padding: var(--space-6) var(--space-5); width: 100%; }
+  .header { text-align: center; margin-bottom: var(--space-5); }
+  .header h1 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin-bottom: var(--space-1); }
+  .header p { color: var(--text-muted); }
+  .input-row { display: flex; gap: var(--space-3); margin-bottom: var(--space-5); flex-wrap: wrap; }
+  .input-row input { flex: 1; min-width: 200px; }
+  .input { padding: 8px 12px; font-size: 14px; border: 1px solid var(--border); border-radius: 6px; background: #fff; color: var(--text); }
+  .btn { padding: 8px 14px; font-size: 14px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; background: #fff; color: var(--text); }
+  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-secondary:hover { background: #f1f5f9; }
+  .btn:disabled { opacity: .6; cursor: wait; }
+  .map-frame { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-3); overflow: auto; min-height: 500px; display: flex; align-items: center; justify-content: center; }
+  .map-frame svg { max-width: 100%; height: auto; }
+  .node-root circle { fill: #38bdf8; }
+  .node-branch circle { fill: #9b51e0; }
+  .node-sub circle { fill: #f97316; }
+  .map-text { fill: var(--text); font-size: 15px; font-weight: 600; paint-order: stroke; stroke: var(--surface); stroke-width: 6px; stroke-linejoin: round; }
+  .map-text.sub { font-size: 12px; font-weight: 500; }
+  .map-link { stroke: #94a3b8; stroke-width: 2.5; }
+  .empty-hint { color: var(--text-muted); text-align: center; padding: var(--space-8); }
+  .action-bar { display: none; gap: var(--space-2); margin-top: var(--space-4); flex-wrap: wrap; justify-content: center; }
+  .action-bar.show { display: flex; }
+  .text-muted { color: var(--text-muted); }
+  .text-sm { font-size: 13px; }
+  .mm-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ===== MINDMAP EDITOR MODE ===== */
+  .mm-edit-toggle { transition: all .2s; }
+  .mm-edit-toggle.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .mm-act-btn { font-size: 11px; font-family: sans-serif; cursor: pointer; opacity: 0; transition: opacity .15s; }
+  g:hover .mm-act-btn { opacity: 1; }
+  .editor-mode .node-root circle { stroke: #2563eb; stroke-width: 3; stroke-dasharray: 5 3; cursor: grab; }
+  .editor-mode .node-branch circle { stroke: #7c3aed; stroke-width: 3; stroke-dasharray: 5 3; cursor: grab; }
+  .editor-mode .node-sub circle { stroke: #ea580c; stroke-width: 3; stroke-dasharray: 5 3; cursor: grab; }
+  .editor-mode circle:active { cursor: grabbing; }
+  .editor-mode circle { touch-action: none; }
+  .editor-mode .map-text { cursor: pointer; }
+  .editor-mode .map-text:hover { fill: #1d4ed8; }
+  .editor-mode .map-link { stroke-dasharray: 4 3; stroke: #64748b; }
+  .mm-edit-input { position: absolute; z-index: 20; font: 600 14px/1.3 "Segoe UI", Tahoma, sans-serif; padding: 2px 6px; border: 2px solid #3b82f6; border-radius: 6px; background: #fff; outline: none; min-width: 60px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+
+  /* ===== TOAST (inline Ersatz für das externe ui-kit) ===== */
+  .mm-toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 3000; display: flex; flex-direction: column; gap: 8px; }
+  .mm-toast { padding: 10px 16px; border-radius: 8px; color: #fff; font-size: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.2); opacity: 0; transform: translateY(10px); transition: all .25s; max-width: 320px; }
+  .mm-toast.show { opacity: 1; transform: translateY(0); }
+  .mm-toast.success { background: #16a34a; }
+  .mm-toast.error { background: #dc2626; }
+  .mm-toast.info { background: #2563eb; }
+
+  /* ===== MODAL (inline Ersatz für prompt()/confirm()) ===== */
+  .mm-modal { display: none; position: fixed; inset: 0; z-index: 2500; background: rgba(0,0,0,.5); align-items: center; justify-content: center; }
+  .mm-modal.open { display: flex; }
+  .mm-modal-content { background: #fff; padding: 20px; border-radius: 10px; max-width: 420px; width: 90%; box-shadow: 0 4px 24px rgba(0,0,0,.2); }
+  .mm-modal-content h3 { margin-top: 0; font-size: 18px; }
+  .mm-modal-content input { width: 100%; margin: 8px 0 16px; }
+  .mm-modal-buttons { display: flex; gap: 8px; justify-content: flex-end; }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+  <div class="header">
+    <h1>🧠 Mindmap-Generator</h1>
+    <p>Gemini erzeugt eine strukturierte Themen-Hierarchie (JSON-Schema), das Ergebnis wird als Radial-Baum gezeichnet — inkl. Export, Bearbeitung und interaktivem Drag.</p>
+  </div>
+  <div class="input-row">
+    <input id="topicInput" class="input" type="text" placeholder="Thema eingeben, z.B. 'Nachhaltige Energie'" aria-label="Thema für die Mindmap" />
+    <button id="generateBtn" class="btn btn-primary">Mindmap erzeugen</button>
+  </div>
+  <div id="mmStatus" class="mm-visually-hidden" aria-live="polite" role="status"></div>
+  <div class="map-frame" id="mapFrame">
+    <div class="empty-hint">Gib ein Thema ein und klicke auf "Mindmap erzeugen".</div>
+  </div>
+  <div class="action-bar" id="mmActions">
+    <button class="btn btn-secondary" onclick="exportMindmapPNG()">🖼️ Als PNG</button>
+    <button class="btn btn-secondary" onclick="exportMindmapSVG()">⬇️ Als SVG</button>
+    <button class="btn btn-secondary" onclick="exportMindmapJSON()">📄 JSON</button>
+    <button class="btn btn-secondary" onclick="exportMindmapMarkdown()">📝 Markdown</button>
+    <button class="btn btn-secondary" onclick="addMindmapToLib()">🔖 Speichern</button>
+    <button class="btn btn-secondary mm-edit-toggle" id="mmEditToggle" onclick="toggleMindmapEdit()">✏️ Bearbeiten</button>
+  </div>
+</div>
+
+<div class="mm-toast-container" id="mmToastContainer" aria-live="polite"></div>
+
+<!-- Modal als Ersatz für prompt()/confirm() -->
+<div class="mm-modal" id="mmModal" role="dialog" aria-modal="true" aria-labelledby="mmModalTitle">
+  <div class="mm-modal-content">
+    <h3 id="mmModalTitle"></h3>
+    <input type="text" id="mmModalInput" class="input" style="display:none;" aria-label="Eingabe" />
+    <div class="mm-modal-buttons">
+      <button class="btn btn-secondary" id="mmModalCancel">Abbrechen</button>
+      <button class="btn btn-primary" id="mmModalOk">OK</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============ HELPERS ============
+const $ = id => document.getElementById(id);
+const escMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const escapeHtml = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const escapeAttr = s => String(s || '').replace(/[&<>"']/g, c => escMap[c]);
+const sanitizeFilename = s => String(s || 'mindmap').replace(/[^a-zA-Z0-9_\u00C0-\u024F-]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '').slice(0, 64) || 'mindmap';
+
+const topicInput = $('topicInput');
+const generateBtn = $('generateBtn');
+const mapFrame = $('mapFrame');
+const mmActions = $('mmActions');
+
+function mmStatus(msg) { $('mmStatus').textContent = msg; }
+
+// ============ TOAST (inline Ersatz für ui-kit.js Toast.show) ============
+function Toast(message, opts) {
+  const type = (opts && opts.type) || 'info';
+  const container = $('mmToastContainer');
+  const el = document.createElement('div');
+  el.className = 'mm-toast ' + type;
+  el.textContent = String(message); // textContent statt innerHTML (XSS-sicher)
+  container.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('show'));
+  setTimeout(() => {
+    el.classList.remove('show');
+    setTimeout(() => el.remove(), 300);
+  }, 3500);
+}
+
+// ============ API (inline Ersatz für den externen api-client) ============
+// Unveränderter Doc-A-Proxy-Endpunkt (Mistral-Chat-Format).
+const apiEndpoint = 'https://glow-up-gemini.replit.app/mistral/chat';
+const selectedModel = 'mistral-small-latest';
+
+const MINDMAP_SCHEMA = {
+  type: 'object',
+  properties: {
+    topic: { type: 'string', description: 'Das zentrale Thema, kurz' },
+    branches: {
+      type: 'array',
+      description: '4 bis 6 Hauptaeste des Themas',
+      items: {
+        type: 'object',
+        properties: {
+          name: { type: 'string', description: 'Kurzer Titel des Astes (max 3 Woerter)' },
+          subbranches: {
+            type: 'array',
+            description: '2 bis 4 Unterpunkte zu diesem Ast',
+            items: {
+              type: 'object',
+              properties: { name: { type: 'string', description: 'Kurzer Unterpunkt (max 4 Woerter)' } },
+              required: ['name']
+            }
+          }
+        },
+        required: ['name', 'subbranches']
+      }
+    }
+  },
+  required: ['topic', 'branches']
+};
+
+function createMindmapPrompt(topic) {
+  // Der Proxy spricht Mistral-Chat-Format: das JSON-Schema wird in den Prompt eingebettet
+  // (responseFormat/schema wie in Doc B existiert beim Mistral-Proxy nicht).
+  return 'Erstelle eine Mindmap-Struktur zum Thema "' + topic + '". Deutsch, praegnant, keine Erklaerungen -- nur die Struktur. ' +
+    'Antworte ausschliesslich mit validem JSON (kein Markdown, keine Code-Bloecke), das dem folgenden Schema entspricht:\n' +
+    JSON.stringify(MINDMAP_SCHEMA) + '\n' +
+    'Regeln: 4 bis 6 branches, jeder Ast 2 bis 4 subbranches, kurzepraegnante Namen.';
+}
+
+async function fetchMindmapRawJson(topic) {
+  const response = await fetch(apiEndpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: selectedModel,
+      messages: [{ role: 'system', content: createMindmapPrompt(topic) }]
+    })
+  });
+  if (!response.ok) {
+    throw new Error('API-Fehler: HTTP ' + response.status);
+  }
+  let apiData;
+  try {
+    apiData = await response.json();
+  } catch (e) {
+    throw new Error('API-Antwort war kein valides JSON');
+  }
+  // Response-Validierung
+  if (!apiData || !Array.isArray(apiData.choices) || !apiData.choices[0] ||
+      !apiData.choices[0].message || typeof apiData.choices[0].message.content !== 'string') {
+    throw new Error('API-Antwort hat unerwartetes Format');
+  }
+  let raw = apiData.choices[0].message.content.trim();
+  // Eventuelle Markdown-Codebloecke entfernen
+  raw = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
+  return raw;
+}
+
+// ============ JSON-PARSING + SCHEMA-VALIDIERUNG ============
+function validateMindmapData(data) {
+  if (!data || typeof data !== 'object') return 'Daten sind kein Objekt';
+  if (typeof data.topic !== 'string' || !data.topic.trim()) return 'Feld "topic" fehlt oder ist leer';
+  if (!Array.isArray(data.branches) || data.branches.length === 0) return 'Feld "branches" fehlt oder ist leer';
+  for (let i = 0; i < data.branches.length; i++) {
+    const b = data.branches[i];
+    if (!b || typeof b.name !== 'string' || !b.name.trim()) return 'Ast ' + i + ': Name fehlt oder ist leer';
+    if (!Array.isArray(b.subbranches)) return 'Ast ' + i + ': subbranches fehlt';
+    for (let j = 0; j < b.subbranches.length; j++) {
+      const sub = b.subbranches[j];
+      if (!sub || typeof sub.name !== 'string' || !sub.name.trim()) return 'Ast ' + i + ', Unterpunkt ' + j + ': Name fehlt oder ist leer';
+    }
+  }
+  return null;
+}
+
+function parseMindmapJson(raw) {
+  let data;
+  try {
+    data = JSON.parse(raw);
+  } catch (e) {
+    throw new Error('KI-Antwort konnte nicht als JSON gelesen werden');
+  }
+  const err = validateMindmapData(data);
+  if (err) throw new Error('Schema-Validierung fehlgeschlagen: ' + err);
+  return data;
+}
+
+// Entfernt interne Editor-Felder (_x, _y, _editor) für Export/Bibliothek
+function cleanMindmapData(data) {
+  return {
+    topic: data.topic,
+    branches: (data.branches || []).map(b => ({
+      name: b.name,
+      subbranches: (b.subbranches || []).map(sub => ({ name: sub.name }))
+    }))
+  };
+}
+
+let curMindmapData = null;
+let mmEditMode = false;
+
+// ============ RENDER ============
+function renderMindmapFromData(data) {
+  const W = 1000, H = 800, cx = W / 2, cy = H / 2;
+  const branches = data.branches || [];
+  const n = branches.length;
+  const r1 = 190, r2 = 340;
+
+  const mmStyle = '<style>.node-root circle{fill:#38bdf8}.node-branch circle{fill:#9b51e0}.node-sub circle{fill:#f97316}.map-text{fill:#1a1a1a;font-size:15px;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round;font-family:sans-serif}.map-text.sub{font-size:12px;font-weight:500}.map-link{stroke:#94a3b8;stroke-width:2.5}</style>';
+  const edCls = data._editor ? ' class="editor-mode"' : '';
+
+  let s = '<svg' + edCls + ' viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">' + mmStyle;
+
+  branches.forEach((b, i) => {
+    const a = 2 * Math.PI * i / n - Math.PI / 2;
+    const bx = cx + r1 * Math.cos(a), by = cy + r1 * Math.sin(a);
+    b._x = b._x || bx; b._y = b._y || by;
+
+    s += '<line class="map-link" data-from="root" data-to="branch-' + i + '" x1="' + cx + '" y1="' + cy + '" x2="' + b._x + '" y2="' + b._y + '" />';
+
+    (b.subbranches || []).forEach((sub, j) => {
+      const sa = (b.subbranches || []).length > 1
+        ? a - Math.PI / 3.2 / 2 + (Math.PI / 3.2 * j) / ((b.subbranches || []).length - 1)
+        : a;
+      const sx = cx + r2 * Math.cos(sa), sy = cy + r2 * Math.sin(sa);
+      sub._x = sub._x || sx; sub._y = sub._y || sy;
+
+      s += '<line class="map-link" data-from="branch-' + i + '" data-to="sub-' + i + '-' + j + '" x1="' + b._x + '" y1="' + b._y + '" x2="' + sub._x + '" y2="' + sub._y + '" />';
+      s += '<g class="node-sub" data-path="sub-' + i + '-' + j + '" data-level="sub" data-i="' + i + '" data-j="' + j + '"><circle cx="' + sub._x + '" cy="' + sub._y + '" r="6"/><text class="map-text sub" x="' + sub._x + '" y="' + (sub._y - 12) + '" text-anchor="middle">' + escapeAttr(sub.name) + '</text>' + (data._editor ? '<text class="mm-act-btn" x="' + (sub._x + 12) + '" y="' + (sub._y + 3) + '" fill="#22c55e">+</text><text class="mm-act-btn" x="' + (sub._x + 22) + '" y="' + (sub._y + 3) + '" fill="#ef4444">×</text>' : '') + '</g>';
+    });
+
+    s += '<g class="node-branch" data-path="branch-' + i + '" data-level="branch" data-i="' + i + '" data-j="-1"><circle cx="' + b._x + '" cy="' + b._y + '" r="10"/><text class="map-text" x="' + b._x + '" y="' + (b._y - 18) + '" text-anchor="middle">' + escapeAttr(b.name) + '</text>' + (data._editor ? '<text class="mm-act-btn" x="' + (b._x + 16) + '" y="' + (b._y + 4) + '" fill="#22c55e">+</text><text class="mm-act-btn" x="' + (b._x + 26) + '" y="' + (b._y + 4) + '" fill="#ef4444">×</text>' : '') + '</g>';
+  });
+
+  s += '<g class="node-root" data-path="root" data-level="root" data-i="-1" data-j="-1"><circle cx="' + cx + '" cy="' + cy + '" r="16"/><text class="map-text" x="' + cx + '" y="' + (cy - 26) + '" text-anchor="middle" style="font-size:18px;">' + escapeAttr(data.topic) + '</text>' + (data._editor ? '<text class="mm-act-btn" x="' + (cx + 18) + '" y="' + (cy + 5) + '" fill="#22c55e">+</text>' : '') + '</g></svg>';
+
+  mapFrame.innerHTML = s;
+  // MUST-FIX: Listener nach JEDEM Re-Render neu am aktuellen SVG haengen.
+  // (Doc B hatte einen _mmEventsAttached-Guard -> nach erstem Re-Render war der Editor tot.)
+  attachMindmapEvents();
+}
+
+// ============ GENERATE ============
+async function generateMindmap() {
+  const topic = topicInput.value.trim();
+  if (!topic) {
+    Toast('Bitte ein Thema eingeben', { type: 'error' });
+    mmStatus('Bitte ein Thema eingeben');
+    return;
+  }
+  generateBtn.disabled = true;
+  generateBtn.textContent = '⏳ Erzeugt...';
+  mapFrame.innerHTML = '<div class="empty-hint">Gemini denkt nach...</div>';
+  mmActions.classList.remove('show');
+  mmStatus('Mindmap wird erzeugt …');
+
+  try {
+    const raw = await fetchMindmapRawJson(topic);
+    const data = parseMindmapJson(raw);
+    curMindmapData = data;
+    renderMindmapFromData(data);
+    mmActions.classList.add('show');
+    Toast('Mindmap erzeugt!', { type: 'success' });
+    mmStatus('Mindmap erzeugt');
+  } catch (error) {
+    const msg = error.message || String(error);
+    mapFrame.innerHTML = '<div class="empty-hint">Fehler: ' + escapeHtml(msg) + '</div>';
+    Toast('Fehler: ' + msg, { type: 'error' });
+    mmStatus('Fehler: ' + msg);
+  } finally {
+    generateBtn.disabled = false;
+    generateBtn.textContent = 'Mindmap erzeugen';
+  }
+}
+
+generateBtn.addEventListener('click', generateMindmap);
+topicInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') generateMindmap(); });
+
+// ============ EXPORT FUNCTIONS ============
+// Klon des SVG ohne Editor-Buttons/-Klasse für saubere Exporte
+function getExportSvgClone() {
+  const svgEl = mapFrame.querySelector('svg');
+  if (!svgEl) return null;
+  const clone = svgEl.cloneNode(true);
+  clone.classList.remove('editor-mode');
+  clone.querySelectorAll('.mm-act-btn').forEach(el => el.remove());
+  return clone;
+}
+
+window.exportMindmapPNG = function () {
+  if (!curMindmapData) { Toast('Keine Mindmap', { type: 'error' }); return; }
+  const clone = getExportSvgClone();
+  if (!clone) return;
+  Toast('Erstelle PNG…', { type: 'info' });
+  const W = 1000, H = 800, pad = 30;
+  const cvs = document.createElement('canvas');
+  cvs.width = (W + pad * 2) * 2;
+  cvs.height = (H + pad * 2) * 2;
+  clone.setAttribute('width', W + pad * 2);
+  clone.setAttribute('height', H + pad * 2);
+  const vb = ' ' + (-pad) + ' ' + (-pad) + ' ' + (W + pad * 2) + ' ' + (H + pad * 2);
+  clone.setAttribute('viewBox', vb);
+  const svgD = new XMLSerializer().serializeToString(clone);
+  const img = new Image();
+  img.onload = function () {
+    const ctx = cvs.getContext('2d');
+    ctx.scale(2, 2);
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillRect(0, 0, cvs.width / 2, cvs.height / 2);
+    ctx.drawImage(img, 0, 0);
+    const a = document.createElement('a');
+    a.href = cvs.toDataURL('image/png');
+    a.download = sanitizeFilename(curMindmapData.topic) + '-mindmap.png';
+    a.click();
+    Toast('Mindmap als PNG exportiert', { type: 'success' });
+  };
+  img.onerror = function () { Toast('PNG-Export fehlgeschlagen', { type: 'error' }); };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgD);
+};
+
+window.exportMindmapSVG = function () {
+  if (!curMindmapData) return;
+  const clone = getExportSvgClone();
+  if (!clone) return;
+  const a = document.createElement('a');
+  a.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(clone.outerHTML);
+  a.download = sanitizeFilename(curMindmapData.topic) + '-mindmap.svg';
+  a.click();
+  Toast('Mindmap als SVG exportiert', { type: 'success' });
+};
+
+window.exportMindmapJSON = function () {
+  if (!curMindmapData) return;
+  const a = document.createElement('a');
+  a.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(cleanMindmapData(curMindmapData), null, 2));
+  a.download = sanitizeFilename(curMindmapData.topic) + '-mindmap.json';
+  a.click();
+  Toast('Mindmap als JSON exportiert', { type: 'success' });
+};
+
+window.exportMindmapMarkdown = function () {
+  if (!curMindmapData) return;
+  let md = '# 🧠 ' + curMindmapData.topic + '\n\n';
+  (curMindmapData.branches || []).forEach(function (b) {
+    md += '- **' + b.name + '**\n';
+    (b.subbranches || []).forEach(function (sub) {
+      md += '  - ' + sub.name + '\n';
+    });
+  });
+  const a = document.createElement('a');
+  a.href = 'data:text/markdown;charset=utf-8,' + encodeURIComponent(md);
+  a.download = sanitizeFilename(curMindmapData.topic) + '-mindmap.md';
+  a.click();
+  Toast('Mindmap als Markdown exportiert', { type: 'success' });
+};
+
+window.addMindmapToLib = function () {
+  if (!curMindmapData) return;
+  try {
+    const lib = JSON.parse(localStorage.getItem('mindmapLib') || '[]');
+    lib.push({
+      type: 'mindmap',
+      topic: curMindmapData.topic,
+      data: cleanMindmapData(curMindmapData),
+      date: Date.now()
+    });
+    localStorage.setItem('mindmapLib', JSON.stringify(lib));
+    Toast('Mindmap in Bibliothek gespeichert (' + lib.length + ' gesamt)', { type: 'success' });
+  } catch (e) {
+    Toast('Speichern fehlgeschlagen', { type: 'error' });
+  }
+};
+
+// ============ MODAL (Ersatz für prompt()/confirm(), Plan Kap. 5) ============
+let mmModalResolve = null;
+
+function mmOpenModal(opts) {
+  return new Promise(function (resolve) {
+    mmModalResolve = resolve;
+    $('mmModalTitle').textContent = opts.title || '';
+    const input = $('mmModalInput');
+    input.style.display = opts.input ? '' : 'none';
+    input.value = '';
+    $('mmModalOk').textContent = opts.okText || 'OK';
+    $('mmModal').classList.add('open');
+    if (opts.input) input.focus(); else $('mmModalOk').focus();
+  });
+}
+
+function mmCloseModal(result) {
+  $('mmModal').classList.remove('open');
+  const r = mmModalResolve;
+  mmModalResolve = null;
+  if (r) r(result);
+}
+
+function mmPrompt(text) {
+  return mmOpenModal({ title: text, input: true, okText: 'Hinzufügen' });
+}
+
+function mmConfirm(text) {
+  return mmOpenModal({ title: text, input: false, okText: 'Entfernen' });
+}
+
+$('mmModalOk').addEventListener('click', function () {
+  const input = $('mmModalInput');
+  mmCloseModal(input.style.display === 'none' ? true : input.value.trim());
+});
+$('mmModalCancel').addEventListener('click', function () { mmCloseModal(null); });
+$('mmModalInput').addEventListener('keydown', function (e) {
+  if (e.key === 'Enter') { e.preventDefault(); $('mmModalOk').click(); }
+});
+$('mmModal').addEventListener('click', function (e) { if (e.target === this) mmCloseModal(null); });
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && $('mmModal').classList.contains('open')) mmCloseModal(null);
+});
+
+// ============ EDITOR MODE ============
+window.toggleMindmapEdit = function () {
+  mmEditMode = !mmEditMode;
+  const btn = $('mmEditToggle');
+  btn.textContent = mmEditMode ? '👁 Anzeigen' : '✏️ Bearbeiten';
+  btn.classList.toggle('active', mmEditMode);
+  if (curMindmapData) {
+    curMindmapData._editor = mmEditMode;
+    renderMindmapFromData(curMindmapData);
+  }
+};
+
+let mmDragState = null;
+
+// Wird nach JEDEM Re-Render aufgerufen und haengt alle Listener
+// am AKTUELLEN SVG (alter SVG-Knoten wird verworfen -> keine Duplikate, kein Stale-Bug).
+function attachMindmapEvents() {
+  const svg = mapFrame.querySelector('svg');
+  if (!svg) return;
+
+  // Click: + / × Buttons
+  svg.addEventListener('click', function (e) {
+    if (!mmEditMode) return;
+    const t = e.target;
+    if (!t.classList || !t.classList.contains('mm-act-btn')) return;
+    const g = t.parentElement;
+    if (!g || !g.dataset.level) return;
+    const level = g.dataset.level, i = parseInt(g.dataset.i), j = parseInt(g.dataset.j);
+
+    if (t.textContent === '+') {
+      if (level === 'root') {
+        mmPrompt('Neuen Zweig:').then(function (n) {
+          if (n && curMindmapData) {
+            curMindmapData.branches.push({ name: n, subbranches: [] });
+            renderMindmapFromData(curMindmapData);
+          }
+        });
+      } else if (level === 'branch' || level === 'sub') {
+        mmPrompt('Unterzweig:').then(function (n) {
+          if (n && curMindmapData && curMindmapData.branches[i]) {
+            curMindmapData.branches[i].subbranches.push({ name: n });
+            renderMindmapFromData(curMindmapData);
+          }
+        });
+      }
+    } else if (t.textContent === '×') {
+      if (level === 'branch') {
+        mmConfirm('Zweig entfernen?').then(function (ok) {
+          if (ok && curMindmapData) {
+            curMindmapData.branches.splice(i, 1);
+            renderMindmapFromData(curMindmapData);
+          }
+        });
+      } else if (level === 'sub') {
+        mmConfirm('Unterzweig entfernen?').then(function (ok) {
+          if (ok && curMindmapData && curMindmapData.branches[i]) {
+            curMindmapData.branches[i].subbranches.splice(j, 1);
+            renderMindmapFromData(curMindmapData);
+          }
+        });
+      }
+    }
+    e.stopPropagation();
+  });
+
+  // Double-click: Inline-Text bearbeiten
+  svg.addEventListener('dblclick', function (e) {
+    if (!mmEditMode) return;
+    const textEl = (e.target.classList && e.target.classList.contains('map-text')) ? e.target : null;
+    if (!textEl || (e.target.closest && e.target.closest('.mm-act-btn'))) return;
+    const g = textEl.parentElement;
+    if (!g || !g.dataset.level) return;
+    const level = g.dataset.level, i = parseInt(g.dataset.i), j = parseInt(g.dataset.j);
+    const oldName = textEl.textContent;
+    const bbox = textEl.getBBox();
+    const r = svg.getBoundingClientRect();
+    const vb = svg.viewBox.baseVal;
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'mm-edit-input';
+    inp.value = oldName;
+    inp.setAttribute('aria-label', 'Knotentext bearbeiten');
+    inp.style.left = (r.left + (bbox.x - vb.x) / vb.width * r.width) + 'px';
+    inp.style.top = (r.top + (bbox.y - vb.y) / vb.height * r.height - 2) + 'px';
+    inp.style.width = Math.max(bbox.width / vb.width * r.width + 30, 80) + 'px';
+    document.body.appendChild(inp);
+    inp.focus();
+    inp.select();
+    function finish() {
+      const val = inp.value.trim() || oldName;
+      inp.remove();
+      if (!curMindmapData) return;
+      if (level === 'root') curMindmapData.topic = val;
+      else if (level === 'branch' && curMindmapData.branches[i]) curMindmapData.branches[i].name = val;
+      else if (level === 'sub' && curMindmapData.branches[i] && curMindmapData.branches[i].subbranches[j])
+        curMindmapData.branches[i].subbranches[j].name = val;
+      renderMindmapFromData(curMindmapData);
+    }
+    inp.onblur = finish;
+    inp.onkeydown = function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); inp.blur(); }
+      if (ev.key === 'Escape') { ev.preventDefault(); inp.value = oldName; inp.blur(); }
+    };
+  });
+
+  // Drag & Drop (Pointer Events -> Maus + Touch + Pen)
+  svg.addEventListener('pointerdown', function (e) {
+    if (!mmEditMode) return;
+    const circle = e.target.closest ? e.target.closest('circle') : null;
+    if (!circle) return;
+    const g = circle.closest('g[data-level]');
+    if (!g || g.dataset.level === 'root') return;
+    const vb = svg.viewBox.baseVal;
+    const r = svg.getBoundingClientRect();
+    const cx0 = parseFloat(circle.getAttribute('cx')), cy0 = parseFloat(circle.getAttribute('cy'));
+    const path = g.dataset.path;
+    const allLines = svg.querySelectorAll('line');
+    const lineIn = Array.from(allLines).find(function (ln) { return ln.getAttribute('data-to') === path; });
+    const linesOut = Array.from(allLines).filter(function (ln) { return ln.getAttribute('data-from') === path; });
+    mmDragState = {
+      svg: svg, circle: circle, lineIn: lineIn, linesOut: linesOut, vb: vb,
+      offX: (e.clientX - r.left) / r.width * vb.width + vb.x - cx0,
+      offY: (e.clientY - r.top) / r.height * vb.height + vb.y - cy0,
+      i: parseInt(g.dataset.i), j: parseInt(g.dataset.j), level: g.dataset.level
+    };
+    e.preventDefault();
+  });
+}
+
+// Document-weite Move/Up-Listener: EINMAL am Start (nicht am SVG,
+// damit sie nicht mit Re-Renders "veralten").
+document.addEventListener('pointermove', function (e) {
+  const ds = mmDragState;
+  if (!ds) return;
+  if (!ds.svg.isConnected) { mmDragState = null; return; }
+  const r = ds.svg.getBoundingClientRect();
+  const nx = (e.clientX - r.left) / r.width * ds.vb.width + ds.vb.x - ds.offX;
+  const ny = (e.clientY - r.top) / r.height * ds.vb.height + ds.vb.y - ds.offY;
+  const cx = Math.max(-100, Math.min(1100, nx));
+  const cy = Math.max(-100, Math.min(900, ny));
+  ds.circle.setAttribute('cx', cx);
+  ds.circle.setAttribute('cy', cy);
+  if (ds.lineIn) { ds.lineIn.setAttribute('x2', cx); ds.lineIn.setAttribute('y2', cy); }
+  for (let k = 0; k < ds.linesOut.length; k++) {
+    ds.linesOut[k].setAttribute('x1', cx);
+    ds.linesOut[k].setAttribute('y1', cy);
+  }
+  if (!curMindmapData) return;
+  if (ds.level === 'branch' && curMindmapData.branches[ds.i]) {
+    curMindmapData.branches[ds.i]._x = cx;
+    curMindmapData.branches[ds.i]._y = cy;
+  }
+  if (ds.level === 'sub' && curMindmapData.branches[ds.i] && curMindmapData.branches[ds.i].subbranches[ds.j]) {
+    curMindmapData.branches[ds.i].subbranches[ds.j]._x = cx;
+    curMindmapData.branches[ds.i].subbranches[ds.j]._y = cy;
+  }
+});
+document.addEventListener('pointerup', function () { mmDragState = null; });
+document.addEventListener('pointercancel', function () { mmDragState = null; });
+</script>
+</body>
+</html>
