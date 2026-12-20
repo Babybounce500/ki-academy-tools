@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KI-Academy Tools – Mind Map A/B-Test</title>
+<title>KI-Academy Tools</title>
 <style>
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#111418;color:#f8f9fa;margin:0;padding:2rem;}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#111418;color:#f8f9fa;margin:0;padding:2rem 1rem;}
   main{max-width:960px;margin:0 auto;}
   h1{font-size:1.6rem;}
   .intro{color:#adb5bd;max-width:70ch;}
@@ -13,42 +13,46 @@
   .card{background:#1a1d23;border:1px solid #2a2f38;border-radius:12px;padding:1.5rem;}
   .card h2{margin-top:0;font-size:1.2rem;}
   .tag{display:inline-block;font-size:.75rem;padding:.2rem .6rem;border-radius:20px;background:#5a3ec8;color:#fff;margin-bottom:.8rem;}
-  .tag.b{background:#00e0ff;color:#000;}
+  .tag.c{background:#00e0ff;color:#000;}
   ul{padding-left:1.2rem;color:#ced4da;line-height:1.7;}
-  a.btn{display:inline-block;margin-top:1rem;background:#5a3ec8;color:#fff;text-decoration:none;padding:.6rem 1.2rem;border-radius:8px;}
-  .card.b a.btn{background:#00e0ff;color:#000;}
-  footer{margin-top:2.5rem;color:#868e96;font-size:.85rem;}
+  a.btn{display:inline-block;margin-top:1rem;background:#5a3ec8;color:#fff;text-decoration:none;padding:.75rem 1.2rem;border-radius:8px;min-height:44px;box-sizing:border-box;}
+  .card.c a.btn{background:#00e0ff;color:#000;}
+  footer{margin-top:2.5rem;color:#868e96;font-size:.85rem;line-height:1.6;}
 </style>
 </head>
 <body>
 <main>
-  <h1>Mind-Map-Generator – A/B-Test</h1>
-  <p class="intro">Zwei bereinigte Varianten desselben Tools aus den Drafts. Teste beide und sag mir, welche Basis wir für den Kurs verwenden: <strong>A</strong> (Cytoscape.js, mehr Grafik-Interaktion) oder <strong>B</strong> (SVG, Editor und Exporte weiter entwickelt).</p>
+  <h1>KI-Academy Tools</h1>
+  <p class="intro">Advanced-Tools für Kursteilnehmer: eigene Mindmaps und Karteikarten erstellen, bearbeiten und exportieren. Alle Tools sind mobil nutzbar.</p>
   <div class="grid">
     <section class="card">
-      <span class="tag">Variante A</span>
-      <h2>Cytoscape.js</h2>
+      <span class="tag">Mind Maps</span>
+      <h2>Mind-Map-Generator</h2>
       <ul>
-        <li>6 Graph-Layouts (u. a. Cose, Circle, Concentric)</li>
-        <li>Knotensuche und Highlight</li>
-        <li>Bubble-Editor: Knoten und Kanten anlegen, bearbeiten, löschen</li>
-        <li>PNG-Export, Fullscreen</li>
+        <li>JSON-Schema-generierte Struktur (SVG)</li>
+        <li>Editor: Drag &amp; Drop, Inline-Text, Touch-freundlich</li>
+        <li><strong>Erinnerungsschlösser mit Etagen:</strong> EG / 1. OG / 2. OG</li>
+        <li>Etagen-Filter, Rundgang-Modus, Schloss-Grundriss</li>
+        <li>Exporte: PNG, SVG, JSON, Markdown + Bibliothek</li>
       </ul>
-      <a class="btn" href="mindmap-a.html">Variante A testen</a>
+      <a class="btn" href="mindmap-b.html">Mind Maps öffnen</a>
     </section>
-    <section class="card b">
-      <span class="tag b">Variante B</span>
-      <h2>SVG-Radial-Baum</h2>
+    <section class="card c">
+      <span class="tag c">Karteikarten</span>
+      <h2>Karteikarten-Generator</h2>
       <ul>
-        <li>JSON-Schema-generierte Struktur</li>
-        <li>Editor: Drag &amp; Drop, Inline-Text, +/- Buttons</li>
-        <li>4 Exporte: PNG, SVG, JSON, Markdown</li>
-        <li>localStorage-Bibliothek</li>
+        <li>JSON-Schema-basierte Generierung</li>
+        <li>3D-Flip-Card mit Deck-Navigation</li>
+        <li>Eigene Karten anlegen, Favoriten, lokal gespeichert</li>
+        <li>Exporte: JSON, CSV, PNG, HTML</li>
       </ul>
-      <a class="btn" href="mindmap-b.html">Variante B testen</a>
+      <a class="btn" href="karteikarten.html">Karteikarten öffnen</a>
     </section>
   </div>
-  <footer>KI-Academy Tools – API-Anbindung wird in einem späteren Schritt überarbeitet. Bitte keine personenbezogenen Daten als Thema eingeben.</footer>
+  <footer>
+    KI-Academy Tools. Hinweis: Themen werden zur KI-Verarbeitung an einen externen Server gesendet – bitte keine personenbezogenen Daten eingeben.<br>
+    Die API-Anbindung wird in einem späteren Schritt überarbeitet.
+  </footer>
 </main>
 </body>
 </html>

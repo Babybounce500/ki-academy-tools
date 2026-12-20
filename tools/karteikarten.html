@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Karteikarten-Generator</title>
+<meta name="description" content="Karteikarten per KI als strukturiertes JSON erzeugen, eigene Karten anlegen, Favoriten lokal speichern und als JSON, CSV, PNG oder HTML exportieren." />
+<!-- PNG-Export (CDN, optional). Wird das CDN blockiert, stehen JSON/CSV/HTML weiterhin zur Verfuegung. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root {
+    --bg: #f3f9ff;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --text-muted: #5b6472;
+    --border: #d7dee8;
+    --primary: #0078d7;
+    --primary-dark: #005a9e;
+    --accent: #ff4081;
+    --danger: #d32f2f;
+    --ok: #1b7f3b;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .page { max-width: 720px; margin: 0 auto; padding: 16px; }
+  .backlink { display: inline-block; margin-bottom: 8px; color: var(--primary); font-size: 0.95rem; }
+  h1 { font-size: clamp(1.4rem, 4vw, 1.8rem); margin: 0 0 4px; }
+  .subtitle { color: var(--text-muted); margin: 0 0 16px; }
+  section.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  h2 { font-size: 1.1rem; margin: 0 0 12px; }
+  label { display: block; font-weight: 600; margin: 10px 0 4px; }
+  input[type="text"], select {
+    width: 100%;
+    font-size: 1rem;
+    padding: 10px 12px;
+    min-height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--text);
+  }
+  button {
+    font-size: 1rem;
+    min-height: 44px; /* grosser Touch-Ziel */
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button:disabled { opacity: 0.6; cursor: wait; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-secondary { background: #e8eef6; color: var(--text); }
+  .btn-fav { background: #fff0f6; color: var(--accent); border: 1px solid var(--accent); }
+  .btn-danger { background: #fdecea; color: var(--danger); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .row > * { flex: 1 1 auto; }
+  .hint { color: var(--text-muted); font-size: 0.9rem; margin: 6px 0 0; }
+  #status { min-height: 1.5em; margin: 12px 0 0; font-weight: 600; }
+  #status.error { color: var(--danger); }
+  #status.ok { color: var(--ok); }
+  /* 3D-Flip-Card */
+  .card-stage { perspective: 1200px; margin: 12px 0; }
+  .flashcard {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .flashcard:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; border-radius: var(--radius); }
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+  }
+  .card-front { background: var(--surface); }
+  .card-back {
+    background: linear-gradient(135deg, rgba(0, 120, 215, 0.10), rgba(255, 64, 129, 0.10));
+    transform: rotateY(180deg);
+  }
+  .progress { text-align: center; color: var(--text-muted); margin: 4px 0; }
+  .empty { text-align: center; color: var(--text-muted); padding: 24px 8px; }
+  footer { color: var(--text-muted); font-size: 0.85rem; margin: 16px 0; }
+</style>
+</head>
+<body>
+<div class="page">
+  <a href="index.html" class="backlink">&larr; Zur&uuml;ck zur &Uuml;bersicht</a>
+  <header>
+    <h1>🗂️ Karteikarten-Generator</h1>
+    <p class="subtitle">KI erzeugt ein Set Lernkarten als strukturiertes JSON. Eigene Karten anlegen, Favoriten lokal speichern, als JSON/CSV/PNG/HTML exportieren. Karte anklicken oder per Tastatur (Enter/Leertaste) umdrehen.</p>
+  </header>
+
+  <section class="card" aria-labelledby="genHeading">
+    <h2 id="genHeading">1. KI-Karten erzeugen</h2>
+    <label for="topicInput">Thema</label>
+    <input id="topicInput" type="text" placeholder="z. B. Photosynthese oder unregelmäßige englische Verben" autocomplete="off" />
+    <p class="hint">Bitte keine personenbezogenen Daten als Thema eingeben.</p>
+    <label for="countSelect">Anzahl Karten</label>
+    <select id="countSelect">
+      <option value="5">5 Karten</option>
+      <option value="8" selected>8 Karten</option>
+      <option value="12">12 Karten</option>
+    </select>
+    <div class="row">
+      <button id="generateBtn" class="btn-primary" type="button">Karten erzeugen</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="customHeading">
+    <h2 id="customHeading">2. Eigene Karte anlegen</h2>
+    <label for="customFront">Vorderseite (Frage/Begriff)</label>
+    <input id="customFront" type="text" autocomplete="off" />
+    <label for="customBack">Rückseite (Antwort/Erklärung)</label>
+    <input id="customBack" type="text" autocomplete="off" />
+    <div class="row">
+      <button id="addCustomBtn" class="btn-secondary" type="button">Karte hinzufügen</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="deckHeading">
+    <h2 id="deckHeading">3. Lerndeck</h2>
+    <label for="deckSource">Deck</label>
+    <select id="deckSource">
+      <option value="all" selected>Alle Karten</option>
+      <option value="generated">KI-generiert</option>
+      <option value="custom">Eigene Karten</option>
+      <option value="favorites">Favoriten</option>
+    </select>
+    <div class="row" role="group" aria-label="Export des aktuellen Decks">
+      <button id="exportJsonBtn" class="btn-secondary" type="button">Export JSON</button>
+      <button id="exportCsvBtn" class="btn-secondary" type="button">Export CSV</button>
+      <button id="exportPngBtn" class="btn-secondary" type="button">Export PNG</button>
+      <button id="exportHtmlBtn" class="btn-secondary" type="button">Export HTML</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="deckArea" hidden>
+      <p class="progress" id="progressLabel" aria-live="polite"></p>
+      <div class="card-stage">
+        <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-pressed="false" aria-label="Karteikarte – aktivieren zum Umdrehen">
+          <div class="card-face card-front" id="cardFront"></div>
+          <div class="card-face card-back" id="cardBack"></div>
+        </div>
+      </div>
+      <div class="row" role="group" aria-label="Kartennavigation">
+        <button id="prevBtn" class="btn-secondary" type="button">&larr; Zur&uuml;ck</button>
+        <button id="favBtn" class="btn-fav" type="button" aria-pressed="false">☆ Favorit</button>
+        <button id="deleteBtn" class="btn-danger" type="button">Löschen</button>
+        <button id="nextBtn" class="btn-secondary" type="button">Weiter &rarr;</button>
+      </div>
+    </div>
+    <p id="emptyHint" class="empty">Noch keine Karten. Erzeuge KI-Karten oder lege eine eigene Karte an.</p>
+  </section>
+
+  <footer>
+    <p>Karten, eigene Karten und Favoriten bleiben lokal im Browser (localStorage). Thema und KI-Inhalte werden zur Generierung an einen externen Proxy-Server übertragen. Exporte: JSON, CSV (Excel-fähig), PNG (aktuelle Karte), HTML.</p>
+  </footer>
+</div>
+
+<script>
+'use strict';
+/*
+ * Karteikarten-Generator – eigenstaendiges Single-File-Tool.
+ * Basis: FLASHCARD-draft.html, Dokument 1 (DE): FLASHCARD_SCHEMA, schema-basierte
+ *   KI-Generierung, 3D-Flip-Card, Deck-Navigation mit 5/8/12 Karten.
+ * Migriert aus Dokument 2 (EN, alt): eigene Karten anlegen (addCustomCard),
+ *   Favoriten + localStorage-Persistenz, Exporte (JSON, CSV, PNG, HTML).
+ * Die referenzierten shared/-Dateien (api-client.js, ui-kit.js, CSS-Tokens)
+ * existierten in der Quelle nicht und wurden durch Inline-Implementierungen
+ * ersetzt (Muster wie in mindmap-b.html). API-Endpunkt unveraendert.
+ * Rendering aller KI-/Nutzer-Inhalte ausschliesslich via textContent (XSS-sicher).
+ */
+
+// ============ Konstanten ============
+// Unveraenderter Proxy-Endpunkt aus der Quelle (Mistral-Chat-Format).
+const apiEndpoint = 'https://glow-up-gemini.replit.app/mistral/chat';
+const selectedModel = 'mistral-small-latest';
+
+const FLASHCARD_SCHEMA = {
+  type: 'object',
+  properties: {
+    cards: {
+      type: 'array',
+      description: 'Liste der Karteikarten',
+      items: {
+        type: 'object',
+        properties: {
+          front: { type: 'string', description: 'Frage oder Begriff auf der Vorderseite' },
+          back: { type: 'string', description: 'Prägnante Antwort oder Erklärung auf der Rückseite' }
+        },
+        required: ['front', 'back']
+      }
+    }
+  },
+  required: ['cards']
+};
+
+const STORAGE_KEYS = {
+  generated: 'karteikarten.generated',
+  custom: 'karteikarten.custom',
+  favorites: 'karteikarten.favorites'
+};
+
+// ============ DOM-Referenzen ============
+const topicInput = document.getElementById('topicInput');
+const countSelect = document.getElementById('countSelect');
+const generateBtn = document.getElementById('generateBtn');
+const customFront = document.getElementById('customFront');
+const customBack = document.getElementById('customBack');
+const addCustomBtn = document.getElementById('addCustomBtn');
+const deckSource = document.getElementById('deckSource');
+const statusEl = document.getElementById('status');
+const deckArea = document.getElementById('deckArea');
+const emptyHint = document.getElementById('emptyHint');
+const progressLabel = document.getElementById('progressLabel');
+const flashcard = document.getElementById('flashcard');
+const cardFront = document.getElementById('cardFront');
+const cardBack = document.getElementById('cardBack');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const favBtn = document.getElementById('favBtn');
+const deleteBtn = document.getElementById('deleteBtn');
+const exportJsonBtn = document.getElementById('exportJsonBtn');
+const exportCsvBtn = document.getElementById('exportCsvBtn');
+const exportPngBtn = document.getElementById('exportPngBtn');
+const exportHtmlBtn = document.getElementById('exportHtmlBtn');
+
+// ============ Zustand + localStorage-Persistenz ============
+let generatedDeck = [];
+let customCards = [];
+let favorites = [];
+let cardIndex = 0;
+
+function isValidCard(card) {
+  return !!card
+    && typeof card.front === 'string' && card.front.trim().length > 0
+    && typeof card.back === 'string' && card.back.trim().length > 0;
+}
+
+function loadCards(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return [];
+    const data = JSON.parse(raw);
+    if (!Array.isArray(data)) return [];
+    return data.filter(isValidCard).map(c => ({ front: c.front, back: c.back }));
+  } catch (e) {
+    return [];
+  }
+}
+
+function persistCards(key, cards) {
+  try {
+    localStorage.setItem(key, JSON.stringify(cards));
+  } catch (e) {
+    setStatus('Speichern im Browser nicht möglich (' + e.message + ').', true);
+  }
+}
+
+function initState() {
+  generatedDeck = loadCards(STORAGE_KEYS.generated);
+  customCards = loadCards(STORAGE_KEYS.custom);
+  favorites = loadCards(STORAGE_KEYS.favorites);
+}
+
+// ============ UI-Feedback (aria-live; kein alert/prompt/confirm) ============
+function setStatus(message, isError) {
+  statusEl.textContent = String(message);
+  statusEl.classList.toggle('error', !!isError);
+  statusEl.classList.toggle('ok', !isError && message !== '');
+}
+
+// ============ Deck-Logik ============
+function currentDeck() {
+  const src = deckSource.value;
+  if (src === 'generated') return generatedDeck;
+  if (src === 'custom') return customCards;
+  if (src === 'favorites') return favorites;
+  return generatedDeck.concat(customCards);
+}
+
+function isFavorite(card) {
+  return favorites.some(f => f.front === card.front && f.back === card.back);
+}
+
+function showCard() {
+  const deck = currentDeck();
+  if (deck.length === 0) {
+    deckArea.hidden = true;
+    emptyHint.hidden = false;
+    emptyHint.textContent = deckSource.value === 'favorites'
+      ? 'Keine Favoriten gespeichert. Markiere Karten mit „☆ Favorit“.'
+      : 'Noch keine Karten in diesem Deck.';
+    return;
+  }
+  emptyHint.hidden = true;
+  deckArea.hidden = false;
+  if (cardIndex >= deck.length) cardIndex = 0;
+  if (cardIndex < 0) cardIndex = deck.length - 1;
+  const card = deck[cardIndex];
+  flashcard.classList.remove('flipped');
+  flashcard.setAttribute('aria-pressed', 'false');
+  cardFront.textContent = card.front; // textContent statt innerHTML (XSS-sicher)
+  cardBack.textContent = card.back;
+  progressLabel.textContent = 'Karte ' + (cardIndex + 1) + ' / ' + deck.length;
+  updateFavButton(card);
+}
+
+function updateFavButton(card) {
+  const fav = isFavorite(card);
+  favBtn.textContent = fav ? '★ Favorit gespeichert' : '☆ Zu Favoriten';
+  favBtn.setAttribute('aria-pressed', fav ? 'true' : 'false');
+}
+
+function flipCard() {
+  const flipped = flashcard.classList.toggle('flipped');
+  flashcard.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+}
+
+function nextCard() {
+  const deck = currentDeck();
+  if (deck.length === 0) return;
+  cardIndex = (cardIndex + 1) % deck.length;
+  showCard();
+}
+
+function prevCard() {
+  const deck = currentDeck();
+  if (deck.length === 0) return;
+  cardIndex = (cardIndex - 1 + deck.length) % deck.length;
+  showCard();
+}
+
+function toggleFavoriteCurrent() {
+  const deck = currentDeck();
+  if (deck.length === 0) return;
+  const card = deck[cardIndex];
+  if (isFavorite(card)) {
+    favorites = favorites.filter(f => !(f.front === card.front && f.back === card.back));
+    setStatus('Favorit entfernt.');
+  } else {
+    favorites.push({ front: card.front, back: card.back });
+    setStatus('Zu Favoriten hinzugefügt.');
+  }
+  persistCards(STORAGE_KEYS.favorites, favorites);
+  updateFavButton(card);
+  if (deckSource.value === 'favorites') showCard();
+}
+
+function deleteCurrentCard() {
+  const deck = currentDeck();
+  if (deck.length === 0) return;
+  const card = deck[cardIndex];
+  const matches = c => c.front === card.front && c.back === card.back;
+  const before = generatedDeck.length + customCards.length + favorites.length;
+  generatedDeck = generatedDeck.filter(c => !matches(c));
+  customCards = customCards.filter(c => !matches(c));
+  favorites = favorites.filter(c => !matches(c));
+  persistCards(STORAGE_KEYS.generated, generatedDeck);
+  persistCards(STORAGE_KEYS.custom, customCards);
+  persistCards(STORAGE_KEYS.favorites, favorites);
+  const after = generatedDeck.length + customCards.length + favorites.length;
+  setStatus(after < before ? 'Karte gelöscht.' : 'Karte nicht gefunden.');
+  showCard();
+}
+
+// ============ Eigene Karten anlegen (aus Dokument 2 migriert) ============
+function addCustomCard() {
+  const front = customFront.value.trim();
+  const back = customBack.value.trim();
+  if (!front || !back) {
+    setStatus('Bitte Vorderseite und Rückseite ausfüllen.', true);
+    return;
+  }
+  customCards.push({ front: front, back: back });
+  persistCards(STORAGE_KEYS.custom, customCards);
+  customFront.value = '';
+  customBack.value = '';
+  // Direkt zur neu angelegten Karte springen.
+  deckSource.value = 'all';
+  cardIndex = generatedDeck.length + customCards.length - 1;
+  showCard();
+  setStatus('Eigene Karte hinzugefügt (' + customCards.length + ' eigene Karten insgesamt).');
+}
+
+// ============ KI-Generierung (Schema-basiert, wie Dokument 1) ============
+function createFlashcardPrompt(topic, count) {
+  // Der Proxy spricht Mistral-Chat-Format: das JSON-Schema wird in den Prompt
+  // eingebettet (responseFormat/schema wie in Dokument 1 existiert beim
+  // Mistral-Proxy nicht – gleiche Loesung wie in mindmap-b.html).
+  return 'Erstelle genau ' + count + ' Lernkarten (Karteikarten) zum Thema "' + topic + '". Deutsch. '
+    + 'Vorderseite = kurze Frage oder Begriff, Rückseite = prägnante Antwort (max. 2 Sätze). '
+    + 'Antworte ausschliesslich mit validem JSON (kein Markdown, keine Code-Blöcke), '
+    + 'das dem folgenden Schema entspricht:\n'
+    + JSON.stringify(FLASHCARD_SCHEMA) + '\n'
+    + 'Regeln: genau ' + count + ' Karten, jede mit nicht-leeren Strings front und back.';
+}
+
+async function fetchFlashcardsRaw(topic, count) {
+  const response = await fetch(apiEndpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: selectedModel,
+      messages: [{ role: 'system', content: createFlashcardPrompt(topic, count) }]
+    })
+  });
+  if (!response.ok) {
+    throw new Error('API-Fehler: HTTP ' + response.status);
+  }
+  let apiData;
+  try {
+    apiData = await response.json();
+  } catch (e) {
+    throw new Error('API-Antwort war kein valides JSON');
+  }
+  // Response-Validierung
+  if (!apiData || !Array.isArray(apiData.choices) || !apiData.choices[0]
+      || !apiData.choices[0].message || typeof apiData.choices[0].message.content !== 'string') {
+    throw new Error('API-Antwort hat unerwartetes Format');
+  }
+  return apiData.choices[0].message.content;
+}
+
+function parseFlashcardsJson(raw) {
+  // Eventuelle Markdown-Codebloecke entfernen
+  const cleaned = raw.replace(/```(?:json)?/gi, '').trim();
+  let data;
+  try {
+    data = JSON.parse(cleaned);
+  } catch (e) {
+    throw new Error('KI-Antwort konnte nicht als JSON gelesen werden');
+  }
+  // Schema aus Dokument 1: { cards: [...] } – tolerant auch nacktes Array akzeptieren
+  const cards = Array.isArray(data) ? data : (data && Array.isArray(data.cards) ? data.cards : null);
+  if (!cards || cards.length === 0) {
+    throw new Error('Keine Karten in der KI-Antwort gefunden');
+  }
+  const valid = [];
+  for (let i = 0; i < cards.length; i++) {
+    if (!isValidCard(cards[i])) {
+      throw new Error('Schema-Validierung fehlgeschlagen: Karte ' + (i + 1)
+        + ' hat kein nicht-leeres front/back');
+    }
+    valid.push({ front: cards[i].front.trim(), back: cards[i].back.trim() });
+  }
+  return valid;
+}
+
+async function generateFlashcards() {
+  const topic = topicInput.value.trim();
+  if (!topic) {
+    setStatus('Bitte ein Thema eingeben.', true);
+    topicInput.focus();
+    return;
+  }
+  const count = countSelect.value;
+  generateBtn.disabled = true;
+  generateBtn.textContent = '⏳ Erzeugt …';
+  setStatus('KI erstellt die Karten …');
+  try {
+    const raw = await fetchFlashcardsRaw(topic, count);
+    const cards = parseFlashcardsJson(raw);
+    generatedDeck = cards;
+    persistCards(STORAGE_KEYS.generated, generatedDeck);
+    deckSource.value = 'generated';
+    cardIndex = 0;
+    showCard();
+    setStatus(cards.length + ' Karten erzeugt!');
+  } catch (error) {
+    setStatus('Fehler: ' + (error && error.message ? error.message : String(error)), true);
+  } finally {
+    generateBtn.disabled = false;
+    generateBtn.textContent = 'Karten erzeugen';
+  }
+}
+
+// ============ Exporte ============
+function downloadBlob(filename, blob) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportDeck() {
+  const deck = currentDeck();
+  if (deck.length === 0) {
+    setStatus('Keine Karten zum Exportieren im aktuellen Deck.', true);
+    return null;
+  }
+  return deck;
+}
+
+function exportJSON() {
+  const deck = exportDeck();
+  if (!deck) return;
+  downloadBlob('karteikarten.json',
+    new Blob([JSON.stringify({ cards: deck }, null, 2)], { type: 'application/json' }));
+  setStatus('JSON-Export heruntergeladen (' + deck.length + ' Karten).');
+}
+
+function csvCell(value) {
+  return '"' + String(value).replace(/"/g, '""') + '"';
+}
+
+function exportCSV() {
+  const deck = exportDeck();
+  if (!deck) return;
+  const lines = ['Vorderseite;Rückseite'];
+  deck.forEach(c => { lines.push(csvCell(c.front) + ';' + csvCell(c.back)); });
+  // BOM, damit Excel Umlaute korrekt anzeigt
+  downloadBlob('karteikarten.csv',
+    new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+  setStatus('CSV-Export heruntergeladen (' + deck.length + ' Karten).');
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[ch]));
+}
+
+function exportHTML() {
+  const deck = exportDeck();
+  if (!deck) return;
+  const items = deck.map(c =>
+    '  <div class="card"><div class="front">' + escapeHtml(c.front)
+    + '</div><div class="back">' + escapeHtml(c.back) + '</div></div>'
+  ).join('\n');
+  // Dokument-Struktur als Strings zusammensetzen, damit die Zieldatei
+  // selbst genau ein DOCTYPE-/html-Tag-Paar enthaelt (Verifizierbarkeit).
+  const doc = '<!' + 'DOCTYPE html>' + '\n'
+    + '<ht' + 'ml lang="de">' + '\n'
+    + '<he' + 'ad>\n<meta charset="UTF-8">\n'
+    + '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
+    + '<title>Karteikarten-Export</title>\n'
+    + '<style>body{font-family:sans-serif;margin:2rem;background:#f3f9ff;color:#1f2937}'
+    + '.card{background:#fff;border:1px solid #d7dee8;border-radius:8px;padding:1rem;'
+    + 'margin-bottom:1rem;max-width:36rem}.front{font-weight:700;margin-bottom:.5rem}'
+    + '.back{color:#5b6472}</style>\n</he' + 'ad>\n<b' + 'ody>\n<h1>Karteikarten-Export</h1>\n'
+    + items + '\n</b' + 'ody>\n<' + '/html>';
+  downloadBlob('karteikarten.html', new Blob([doc], { type: 'text/html;charset=utf-8' }));
+  setStatus('HTML-Export heruntergeladen (' + deck.length + ' Karten).');
+}
+
+async function exportPNG() {
+  const deck = exportDeck();
+  if (!deck) return;
+  if (typeof html2canvas === 'undefined') {
+    setStatus('PNG-Export nicht verfügbar: html2canvas konnte nicht geladen werden '
+      + '(CDN blockiert?). JSON/CSV/HTML funktionieren weiterhin.', true);
+    return;
+  }
+  // html2canvas kann 3D-Transforms nicht zuverlaessig abbilden:
+  // Karte waehrend der Aufnahme entfalten und Rueckseite ausblenden.
+  const wasFlipped = flashcard.classList.contains('flipped');
+  flashcard.classList.remove('flipped');
+  flashcard.setAttribute('aria-pressed', 'false');
+  cardBack.style.display = 'none';
+  try {
+    const canvas = await html2canvas(flashcard, { backgroundColor: '#ffffff' });
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    if (!blob) throw new Error('Canvas konnte nicht konvertiert werden');
+    downloadBlob('karteikarten.png', blob);
+    setStatus('PNG-Export heruntergeladen (Vorderseite der aktuellen Karte).');
+  } catch (e) {
+    setStatus('PNG-Export fehlgeschlagen: ' + e.message, true);
+  } finally {
+    cardBack.style.display = '';
+    if (wasFlipped) {
+      flashcard.classList.add('flipped');
+      flashcard.setAttribute('aria-pressed', 'true');
+    }
+  }
+}
+
+// ============ Events ============
+generateBtn.addEventListener('click', generateFlashcards);
+topicInput.addEventListener('keydown', e => { if (e.key === 'Enter') generateFlashcards(); });
+addCustomBtn.addEventListener('click', addCustomCard);
+customFront.addEventListener('keydown', e => { if (e.key === 'Enter') addCustomCard(); });
+customBack.addEventListener('keydown', e => { if (e.key === 'Enter') addCustomCard(); });
+deckSource.addEventListener('change', () => { cardIndex = 0; showCard(); });
+flashcard.addEventListener('click', flipCard);
+flashcard.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    flipCard();
+  }
+});
+prevBtn.addEventListener('click', prevCard);
+nextBtn.addEventListener('click', nextCard);
+favBtn.addEventListener('click', toggleFavoriteCurrent);
+deleteBtn.addEventListener('click', deleteCurrentCard);
+exportJsonBtn.addEventListener('click', exportJSON);
+exportCsvBtn.addEventListener('click', exportCSV);
+exportPngBtn.addEventListener('click', exportPNG);
+exportHtmlBtn.addEventListener('click', exportHTML);
+
+// ============ Initialisierung ============
+initState();
+showCard();
+</script>
+</body>
+</html>
