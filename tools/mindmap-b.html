@@ -426,6 +426,88 @@ async function generateMindmap() {
 generateBtn.addEventListener('click', generateMindmap);
 topicInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') generateMindmap(); });
 
+// ============ KURS-MODUL LADEN (URL-Parameter ?modul=01) ============
+// Laedt ein vor generiertes Kursmodul aus ../content/modul-XX.json
+// (relativ zu dieser Tools-Seite). KEIN KI-Request: die Daten werden in
+// die bestehende interne Struktur { topic, branches: [{ name, subbranches: [{ name }] }] }
+// ueberfuehrt und ueber renderMindmapFromData() gerendert.
+function validateCourseModule(data) {
+  if (!data || typeof data !== 'object') return 'JSON ist kein Objekt';
+  const mm = data.mindmap;
+  if (!mm || typeof mm !== 'object') return 'Feld "mindmap" fehlt';
+  if (typeof mm.thema !== 'string' || !mm.thema.trim()) return 'Feld "mindmap.thema" fehlt oder ist leer';
+  if (!Array.isArray(mm.zweige) || mm.zweige.length === 0) return 'Feld "mindmap.zweige" fehlt oder ist leer';
+  for (let i = 0; i < mm.zweige.length; i++) {
+    const z = mm.zweige[i];
+    if (!z || typeof z.thema !== 'string' || !z.thema.trim()) return 'Zweig ' + i + ': "thema" fehlt oder ist leer';
+    if (!Array.isArray(z.unterpunkte)) return 'Zweig ' + i + ': "unterpunkte" fehlt';
+    for (let j = 0; j < z.unterpunkte.length; j++) {
+      if (typeof z.unterpunkte[j] !== 'string' || !z.unterpunkte[j].trim()) return 'Zweig ' + i + ', Unterpunkt ' + j + ': leer oder kein String';
+    }
+  }
+  if (!Array.isArray(data.karten) || data.karten.length === 0) return 'Feld "karten" fehlt oder ist leer';
+  for (let i = 0; i < data.karten.length; i++) {
+    const k = data.karten[i];
+    if (!k || typeof k.front !== 'string' || !k.front.trim() || typeof k.back !== 'string' || !k.back.trim()) {
+      return 'Karte ' + i + ': "front"/"back" fehlt oder ist leer';
+    }
+  }
+  return null;
+}
+
+// Kursmodul-JSON (thema/zweige/unterpunkte) in die interne Mindmap-Struktur ueberfuehren.
+function courseModuleToMindmapData(data) {
+  return {
+    topic: data.mindmap.thema,
+    branches: data.mindmap.zweige.map(z => ({
+      name: z.thema,
+      subbranches: z.unterpunkte.map(u => ({ name: u }))
+    }))
+  };
+}
+
+async function loadCourseModuleFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const modul = (params.get('modul') || '').trim();
+  if (!modul) return; // kein Parameter: bestehendes Verhalten unveraendert
+  const xx = modul.replace(/[^a-zA-Z0-9]/g, ''); // nur Dateinamen-sichere Zeichen
+  if (!xx) {
+    const msg = 'Ungueltiger Modul-Parameter: ' + modul;
+    mmStatus(msg);
+    Toast(msg, { type: 'error' });
+    return;
+  }
+  mmStatus('Kurs-Modul ' + xx + ' wird geladen …');
+  try {
+    const response = await fetch('../content/modul-' + xx + '.json');
+    if (!response.ok) throw new Error('HTTP ' + response.status + ' (Datei nicht gefunden)');
+    let data;
+    try {
+      data = await response.json();
+    } catch (e) {
+      throw new Error('Datei enthielt kein valides JSON');
+    }
+    const err = validateCourseModule(data);
+    if (err) throw new Error('Validierung fehlgeschlagen: ' + err);
+    const moduleData = courseModuleToMindmapData(data);
+    curMindmapData = moduleData;
+    topicInput.value = moduleData.topic;
+    renderMindmapFromData(moduleData);
+    mmActions.classList.add('show');
+    mapFrame.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const msg = 'Kurs-Modul ' + xx + ': ' + moduleData.topic + ' geladen';
+    mmStatus(msg);
+    Toast(msg, { type: 'success' });
+  } catch (error) {
+    // Klarer Status im UI, kein Crash, kein AI-Call.
+    const msg = 'Kurs-Modul ' + xx + ' konnte nicht geladen werden: ' + (error.message || String(error));
+    mapFrame.innerHTML = '<div class="empty-hint">Fehler: ' + escapeHtml(msg) + '</div>';
+    mmStatus(msg);
+    Toast(msg, { type: 'error' });
+  }
+}
+loadCourseModuleFromUrl();
+
 // ============ EXPORT FUNCTIONS ============
 // Klon des SVG ohne Editor-Buttons/-Klasse für saubere Exporte
 function getExportSvgClone() {

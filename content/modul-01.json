@@ -1,0 +1,143 @@
+{
+  "modul": "01",
+  "thema": "KI-Grundlagen",
+  "lernziel": "Du weißt, was KI-Assistenten können, wo sie irren, und stellst geprüfte gute Aufträge.",
+  "quelle": "https://babybounce500.github.io/ki-kurs-plattform/pdf/spick/Modul_01-Spickzettel.pdf",
+  "mindmap": {
+    "thema": "KI-Grundlagen",
+    "zweige": [
+      {
+        "thema": "Was KI-Assistenten sind",
+        "unterpunkte": [
+          "Programme, die Muster aus sehr vielen Beispielen gelernt haben",
+          "Sie antworten wie ein Praktikant: schnell, sprachlich stark, ohne dein Betriebswissen",
+          "Weil sie Muster lernen, sind sie vielseitig und machen manchmal seltsame Fehler",
+          "Gut anleiten und das Ergebnis ansehen, so behandelst du ihn"
+        ]
+      },
+      {
+        "thema": "Erste Schritte",
+        "unterpunkte": [
+          "Auf der Website des Anbieters registrieren, E-Mail bestätigen, anmelden",
+          "Auf die richtige Adresse achten, es gibt Nachahmerseiten und Apps",
+          "Starkes eigenes Passwort und Anmeldung in zwei Schritten einschalten",
+          "Beruflich die Arbeitsadresse nehmen und klären, welches Konto dein Betrieb vorsieht"
+        ]
+      },
+      {
+        "thema": "Gute Aufträge schreiben",
+        "unterpunkte": [
+          "Klarheit: in einem Satz sagen, was du willst",
+          "Kontext: wer du bist, für wen es ist, was schon feststeht",
+          "Struktur: die Form nennen, etwa Liste oder kurze Mail",
+          "Test: könnte eine neue Aushilfe ohne Rückfrage loslegen"
+        ]
+      },
+      {
+        "thema": "Ergebnisse prüfen",
+        "unterpunkte": [
+          "Fakten: Namen, Zahlen, Daten und Preise einzeln ansehen",
+          "Quellen: jeden Link öffnen und nachlesen, ob dort wirklich das steht",
+          "Sinn: würdest du das unter deinem Namen verschicken",
+          "Je größer die Folgen, desto gründlicher die Prüfung"
+        ]
+      },
+      {
+        "thema": "Daten-Ampel",
+        "unterpunkte": [
+          "Grün: Öffentliches und Erfundenes, frei zum Üben",
+          "Gelb: Internes, nur im freigegebenen Geschäftskonto und ohne Namen",
+          "Rot: Passwörter, Gesundheitsdaten, Ausweise und Kundenakten bleiben draußen",
+          "Im Zweifel Rot und fragen"
+        ]
+      },
+      {
+        "thema": "Nachsteuern und üben",
+        "unterpunkte": [
+          "Die erste Antwort ist ein Angebot, kein Urteil, du darfst nachsteuern",
+          "Große Aufgaben in Schritten teilen und nach jedem Schritt korrigieren",
+          "Nutzen messen: Zeit, Menge, Qualität, auch mit Uhrzeit vor und nachher",
+          "KI an einen festen Moment hängen, etwa montags die Wochenplanung"
+        ]
+      }
+    ]
+  },
+  "karten": [
+    {
+      "front": "Was sind KI-Assistenten laut Spickzettel?",
+      "back": "Programme, die Muster aus sehr vielen Beispielen gelernt haben."
+    },
+    {
+      "front": "Wie antworten KI-Assistenten typischerweise?",
+      "back": "Schnell, sprachlich stark, ohne Betriebswissen."
+    },
+    {
+      "front": "Warum machen KI-Assistenten manchmal seltsame Fehler?",
+      "back": "Weil sie Muster lernen und vielseitig sind."
+    },
+    {
+      "front": "Wie sollte man KI-Assistenten behandeln?",
+      "back": "Gut anleiten und das Ergebnis ansehen."
+    },
+    {
+      "front": "Was ist der erste Schritt zur Nutzung eines KI-Assistenten?",
+      "back": "Auf der Website des Anbieters registrieren."
+    },
+    {
+      "front": "Worauf sollte man bei der Anmeldung achten?",
+      "back": "Auf die richtige Adresse achten, es gibt Nachahmerseiten und Apps."
+    },
+    {
+      "front": "Welche Sicherheitsmaßnahmen sollten bei der Anmeldung aktiviert werden?",
+      "back": "Starkes eigenes Passwort und Anmeldung in zwei Schritten."
+    },
+    {
+      "front": "Was sollte man beruflich bei der Nutzung von KI-Assistenten beachten?",
+      "back": "Die Arbeitsadresse nehmen und klären, welches Konto der Betrieb vorsieht."
+    },
+    {
+      "front": "Wie schreibt man einen guten Auftrag für einen KI-Assistenten?",
+      "back": "Klarheit, Kontext, Struktur und Test."
+    },
+    {
+      "front": "Was bedeutet Klarheit bei einem guten Auftrag?",
+      "back": "In einem Satz sagen, was man will."
+    },
+    {
+      "front": "Was bedeutet Kontext bei einem guten Auftrag?",
+      "back": "Wer man ist, für wen es ist und was schon feststeht."
+    },
+    {
+      "front": "Was bedeutet Struktur bei einem guten Auftrag?",
+      "back": "Die Form nennen, etwa Liste oder kurze Mail."
+    },
+    {
+      "front": "Was bedeutet Test bei einem guten Auftrag?",
+      "back": "Könnte eine neue Aushilfe ohne Rückfrage loslegen."
+    },
+    {
+      "front": "Wie sollte man die Ergebnisse eines KI-Assistenten prüfen?",
+      "back": "Fakten, Quellen und Sinn prüfen."
+    },
+    {
+      "front": "Was sollte man bei Fakten prüfen?",
+      "back": "Namen, Zahlen, Daten und Preise einzeln ansehen."
+    },
+    {
+      "front": "Was sollte man bei Quellen prüfen?",
+      "back": "Jeden Link öffnen und nachlesen, ob dort wirklich das steht."
+    },
+    {
+      "front": "Was bedeutet Sinn bei der Prüfung der Ergebnisse?",
+      "back": "Würde man das unter seinem Namen verschicken."
+    },
+    {
+      "front": "Was ist die Daten-Ampel?",
+      "back": "Grün: Öffentliches und Erfundenes, Gelb: Internes, Rot: Passwörter, Gesundheitsdaten, Ausweise und Kundenakten."
+    },
+    {
+      "front": "Was sollte man bei Unsicherheit bezüglich der Daten-Ampel tun?",
+      "back": "Im Zweifel Rot und fragen."
+    }
+  ]
+}

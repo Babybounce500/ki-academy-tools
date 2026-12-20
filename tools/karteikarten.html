@@ -198,6 +198,9 @@
  * existierten in der Quelle nicht und wurden durch Inline-Implementierungen
  * ersetzt (Muster wie in mindmap-b.html). API-Endpunkt unveraendert.
  * Rendering aller KI-/Nutzer-Inhalte ausschliesslich via textContent (XSS-sicher).
+ * Neu: Kurs-Modul laden per URL-Parameter ?modul=XX -> fetch('../content/modul-XX.json')
+ *   (loadCourseModule). Validierung des karten-Arrays, Uebernahme in generatedDeck
+ *   ueber die bestehenden Deck-Funktionen, kein KI-Request, kein localStorage-Write.
  */
 
 // ============ Konstanten ============
@@ -504,6 +507,76 @@ async function generateFlashcards() {
   }
 }
 
+// ============ Kurs-Modul laden (URL-Parameter ?modul=XX, kein KI-Request) ============
+// Laedt ein vor generiertes Kursmodul aus ../content/modul-XX.json (relativ zur
+// Tools-Seite) und uebernimmt dessen karten-Array in die bestehende Deck-Struktur.
+function getModuleParam() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    return (params.get('modul') || '').trim();
+  } catch (e) {
+    return '';
+  }
+}
+
+function parseModuleJson(data) {
+  // Erwartetes Format (Referenz: content/modul-01.json):
+  // { modul, thema, lernziel, mindmap: { thema, zweige: [...] }, karten: [{ front, back }] }
+  const cards = data && Array.isArray(data.karten) ? data.karten : null;
+  if (!cards || cards.length === 0) {
+    throw new Error('JSON enthält kein nicht-leeres Array „karten“');
+  }
+  const valid = [];
+  for (let i = 0; i < cards.length; i++) {
+    if (!isValidCard(cards[i])) {
+      throw new Error('Schema-Validierung fehlgeschlagen: Karte ' + (i + 1)
+        + ' hat kein nicht-leeres front/back');
+    }
+    valid.push({ front: cards[i].front.trim(), back: cards[i].back.trim() });
+  }
+  const thema = data && typeof data.thema === 'string' && data.thema.trim()
+    ? data.thema.trim()
+    : 'Kursmodul';
+  return { cards: valid, thema: thema };
+}
+
+async function loadCourseModule() {
+  const modul = getModuleParam();
+  if (!modul) return; // kein URL-Parameter: normale Initialisierung
+  // Nur sichere Dateinamen-Bausteine zulassen (kein Pfad-Zuweisung moeglich).
+  if (!/^[A-Za-z0-9]+$/.test(modul)) {
+    setStatus('Fehler: Ungültiger Modul-Parameter „' + modul
+      + '“ (erlaubt: Buchstaben und Ziffern, z. B. ?modul=01).', true);
+    return;
+  }
+  const url = '../content/modul-' + modul + '.json';
+  setStatus('Kurs-Modul ' + modul + ' wird geladen …');
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error('HTTP ' + response.status + ' – Datei nicht ladbar: ' + url);
+    }
+    let data;
+    try {
+      data = await response.json();
+    } catch (e) {
+      throw new Error('Datei ist kein valides JSON: ' + url);
+    }
+    const loaded = parseModuleJson(data);
+    // Uebernahme in die BESTANDENE Struktur/Funktionen (Ablauf wie generateFlashcards),
+    // ohne localStorage zu überschreiben und ohne KI-Request.
+    generatedDeck = loaded.cards;
+    deckSource.value = 'generated';
+    cardIndex = 0;
+    showCard();
+    setStatus('Kurs-Modul ' + modul + ': ' + loaded.thema + ' geladen ('
+      + loaded.cards.length + ' Karten).');
+  } catch (error) {
+    setStatus('Fehler beim Laden des Kurs-Moduls: '
+      + (error && error.message ? error.message : String(error)), true);
+  }
+}
+
 // ============ Exporte ============
 function downloadBlob(filename, blob) {
   const url = URL.createObjectURL(blob);
@@ -634,6 +707,7 @@ exportHtmlBtn.addEventListener('click', exportHTML);
 // ============ Initialisierung ============
 initState();
 showCard();
+loadCourseModule(); // optional: Kurs-Modul per URL-Parameter (?modul=XX) laden
 </script>
 </body>
 </html>
