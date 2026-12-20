@@ -1,0 +1,132 @@
+{
+  "modul": "09",
+  "thema": "KI-Verordnung",
+  "lernziel": "Du ordnest Werkzeuge nach Risiko, kennst deine Pflichten und schreibst eine Seite",
+  "quelle": "https://babybounce500.github.io/ki-kurs-plattform/pdf/spick/Modul_09-Spickzettel.pdf",
+  "mindmap": {
+    "thema": "KI-Verordnung",
+    "zweige": [
+      {
+        "thema": "Risikostufen",
+        "unterpunkte": [
+          "Verboten: Manipulation, Emotionen am Arbeitsplatz",
+          "Hochrisiko: Bewerbungen, Kreditwürdigkeit, Infrastruktur",
+          "Begrenztes Risiko: Transparenzpflicht"
+        ]
+      },
+      {
+        "thema": "Verordnung & Datenschutz",
+        "unterpunkte": [
+          "KI-Verordnung: Systemfokus",
+          "DSGVO: Datenschutzfokus",
+          "Personenbezogene Daten: Name, Adresse, Beruf"
+        ]
+      },
+      {
+        "thema": "Pflichten im Alltag",
+        "unterpunkte": [
+          "Auftragsverarbeitung prüfen",
+          "Training-Schalter dokumentieren",
+          "Firmendaten im Firmenkonto"
+        ]
+      },
+      {
+        "thema": "Transparenz",
+        "unterpunkte": [
+          "KI-Kennzeichnung für Nutzer",
+          "Echte Bilder/Videos offenlegen",
+          "KI-Texte für Öffentlichkeit markieren"
+        ]
+      },
+      {
+        "thema": "Dokumentation",
+        "unterpunkte": [
+          "Werkzeugliste alle 3 Monate prüfen",
+          "KI-Richtlinie auf einer Seite",
+          "Einweisungen und Auffrischungen festhalten"
+        ]
+      }
+    ]
+  },
+  "verknuepfungen": [
+    {
+      "von": "Risikostufen",
+      "nach": "Verordnung & Datenschutz",
+      "beziehung": "Risiko bestimmt Pflichten"
+    },
+    {
+      "von": "Pflichten im Alltag",
+      "nach": "Dokumentation",
+      "beziehung": "Pflichten werden dokumentiert"
+    },
+    {
+      "von": "Transparenz",
+      "nach": "Verordnung & Datenschutz",
+      "beziehung": "Transparenz als Datenschutzaspekt"
+    }
+  ],
+  "karten": [
+    {
+      "front": "Was ist bei Hochrisiko-KI-Systemen besonders wichtig?",
+      "back": "Menschliche Kontrolle und Fachleute hinzuziehen"
+    },
+    {
+      "front": "Welcher Fokus hat die KI-Verordnung?",
+      "back": "Systeme und deren Risiko"
+    },
+    {
+      "front": "Welcher Fokus hat die DSGVO?",
+      "back": "Personenbezogene Daten"
+    },
+    {
+      "front": "Nenne drei personenbezogene Daten.",
+      "back": "Name, Adresse, Beruf"
+    },
+    {
+      "front": "Welche drei Grundsätze gelten für KI-Systeme?",
+      "back": "Zweck, Sparsamkeit, Sicherheit"
+    },
+    {
+      "front": "Was muss bei der Transparenz gegenüber Nutzern beachtet werden?",
+      "back": "KI-Kennzeichnung und Offenlegung"
+    },
+    {
+      "front": "Wann müssen KI-Texte für die Öffentlichkeit gekennzeichnet werden?",
+      "back": "Immer, außer bei menschlicher Verantwortung"
+    },
+    {
+      "front": "Wie oft muss die Werkzeugliste geprüft werden?",
+      "back": "Alle drei Monate"
+    },
+    {
+      "front": "Was gehört in die KI-Richtlinie auf einer Seite?",
+      "back": "Erlaubt, verboten, zuständig"
+    },
+    {
+      "front": "Was ist bei automatischen Entscheidungen zu tun?",
+      "back": "Menschliche Kontrolle sicherstellen"
+    },
+    {
+      "front": "Welche Daten gehören ins Firmenkonto?",
+      "back": "Firmendaten"
+    },
+    {
+      "front": "Was ist der Zweck der Auftragsverarbeitung?",
+      "back": "Rechtliche Absicherung bei Datenverarbeitung"
+    },
+    {
+      "front": "Wann ist die Transparenzpflicht besonders relevant?",
+      "back": "Bei begrenztem Risiko"
+    },
+    {
+      "front": "Was passiert bei Verstößen gegen die KI-Verordnung?",
+      "back": "Schnelles Melden wird gelobt"
+    },
+    {
+      "front": "Welche Daten sind besonders schützenswert?",
+      "back": "Gesundheitsdaten, Daten von Kindern"
+    }
+  ],
+  "kuratiert": true,
+  "version": 2
+}

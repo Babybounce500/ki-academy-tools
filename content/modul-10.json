@@ -1,0 +1,138 @@
+{
+  "modul": "10",
+  "thema": "Angebot und Umsetzung",
+  "lernziel": "Du schätzt ein, wo KI Wert schafft, setzt einen Vorgang in vier Wochen um und entscheidest",
+  "quelle": "https://babybounce500.github.io/ki-kurs-plattform/pdf/spick/Modul_10-Spickzettel.pdf",
+  "mindmap": {
+    "thema": "Angebot und Umsetzung KI",
+    "zweige": [
+      {
+        "thema": "Wertschöpfung KI",
+        "unterpunkte": [
+          "Ärgernis beim Kunden reduzieren",
+          "Kundensicht einnehmen",
+          "Ertragswege prüfen"
+        ]
+      },
+      {
+        "thema": "Tragfähigkeit prüfen",
+        "unterpunkte": [
+          "Drei Träger: Funktion, Bedienbarkeit, Pflege",
+          "Schwächstes Glied entscheidet",
+          "Stufenweises Wachstum"
+        ]
+      },
+      {
+        "thema": "Werkzeuge & Kosten",
+        "unterpunkte": [
+          "Assistenten, Generatoren, Texterkennung",
+          "Qualitätssicherung: Text, Bild, Dokument",
+          "Schnittstellenkosten vs. Erlös"
+        ]
+      },
+      {
+        "thema": "Marketing & Recht",
+        "unterpunkte": [
+          "Rechtsgrundlage für Empfehlungen/Chatbots",
+          "A/B-Tests gegen Nicht-KI-Zustand",
+          "Einzelne Werbevariablen testen"
+        ]
+      },
+      {
+        "thema": "Umsetzung & Start",
+        "unterpunkte": [
+          "Häufigstes Kundenärgernis starten",
+          "Pilot ohne Kundenrisiko",
+          "Werkzeug nach Engpass wählen"
+        ]
+      }
+    ],
+    "verknuepfungen": [
+      {
+        "von": "Wertschöpfung KI",
+        "nach": "Tragfähigkeit prüfen",
+        "beziehung": "Problemvalidierung als Basis"
+      },
+      {
+        "von": "Werkzeuge & Kosten",
+        "nach": "Marketing & Recht",
+        "beziehung": "Kostenkontrolle für rechtliche Compliance"
+      },
+      {
+        "von": "Umsetzung & Start",
+        "nach": "Vier Wochen Umsetzung",
+        "beziehung": "Pilotfall als Startpunkt"
+      },
+      {
+        "von": "Tragfähigkeit prüfen",
+        "nach": "Werkzeuge & Kosten",
+        "beziehung": "Kostenplanung für Träger"
+      }
+    ]
+  },
+  "verknuepfungen": [],
+  "karten": [
+    {
+      "front": "Was ist der erste Schritt bei der KI-Wertschöpfung?",
+      "back": "Ärgernis beim Kunden konkret reduzieren"
+    },
+    {
+      "front": "Wie validiert man ein KI-Problem?",
+      "back": "5 Kundengespräche ohne Idee zu verkaufen"
+    },
+    {
+      "front": "Welche vier Ertragswege gibt es?",
+      "back": "Dienstleistung, Abo, Lizenz, geteilte Erlöse"
+    },
+    {
+      "front": "Welche drei Träger entscheiden über Tragfähigkeit?",
+      "back": "Funktionieren, Bedienbarkeit, Pflege"
+    },
+    {
+      "front": "Was ist das schwächste Glied bei Trägern?",
+      "back": "Entscheidend für Machbarkeit"
+    },
+    {
+      "front": "Wie wächst man mit KI umsichtig?",
+      "back": "Stufenweise: Bereich → Kundengruppe → Standort"
+    },
+    {
+      "front": "Welche Werkzeuggruppen für KI nutzen?",
+      "back": "Assistenten, Bildgeneratoren, Texterkennung"
+    },
+    {
+      "front": "Wie prüft man Schnittstellenkosten?",
+      "back": "Gebühren vs. Einnahmen pro Vorgang"
+    },
+    {
+      "front": "Wann ist es kein Geschäft, sondern Arbeit?",
+      "back": "Kosten und Erlös liegen nah beieinander"
+    },
+    {
+      "front": "Welche Rechtsgrundlage für Chatbots?",
+      "back": "Einwilligung und klarer Hinweis nötig"
+    },
+    {
+      "front": "Wie testet man KI-Marketing?",
+      "back": "Nur eine Variable pro Test, Erfolgskriterium vorher"
+    },
+    {
+      "front": "Was misst man besser als Klicks?",
+      "back": "Anfragen"
+    },
+    {
+      "front": "Welcher Startpunkt für KI-Umsetzung?",
+      "back": "Häufigstes Kundenärgernis"
+    },
+    {
+      "front": "Wie wählt man das richtige Werkzeug?",
+      "back": "Nach eigenem Engpass, nicht Bekanntheit"
+    },
+    {
+      "front": "Wie lange dauert die KI-Umsetzung?",
+      "back": "Vier Wochen mit definierten Schritten"
+    }
+  ],
+  "kuratiert": true,
+  "version": 2
+}

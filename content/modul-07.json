@@ -1,0 +1,132 @@
+{
+  "modul": "07",
+  "thema": "Skills und Agenten",
+  "lernziel": "Du machst aus wiederkehrender Arbeit eine Anleitung mit Grenzen und kontrollierst Agenten",
+  "quelle": "https://babybounce500.github.io/ki-kurs-plattform/pdf/spick/Modul_07-Spickzettel.pdf",
+  "mindmap": {
+    "thema": "Skills & Agenten",
+    "zweige": [
+      {
+        "thema": "Warum Skills",
+        "unterpunkte": [
+          "Feste Anleitung statt Wiederholung",
+          "Ein Skill = eine Aufgabe",
+          "Bestandteile: Zweck, Anleitung, Prüfung"
+        ]
+      },
+      {
+        "thema": "Skill-Format",
+        "unterpunkte": [
+          "Kopfzeile: Name + Trigger",
+          "Schritte + Muster ohne echte Daten",
+          "Grenze definieren (keine Erfindungen)"
+        ]
+      },
+      {
+        "thema": "Testen",
+        "unterpunkte": [
+          "Drei Testfälle: Normal, Lücke, Störfall",
+          "Störfall: fremder Befehl ignorieren",
+          "Testfälle aufheben & wiederholen"
+        ]
+      },
+      {
+        "thema": "Assistent vs Agent",
+        "unterpunkte": [
+          "Assistent: Antwortet auf Fragen",
+          "Ablauf: Feste Schritte, leicht prüfbar",
+          "Agent: Ziel + freie Entscheidung"
+        ]
+      },
+      {
+        "thema": "Sicherheit & Wartung",
+        "unterpunkte": [
+          "Zugriff begrenzen (Nur-Lesen zuerst)",
+          "Schreiben/Löschen nur mit Freigabe",
+          "Prompt Injection vermeiden"
+        ]
+      }
+    ]
+  },
+  "verknuepfungen": [
+    {
+      "von": "Warum Skills",
+      "nach": "Skill-Format",
+      "beziehung": "Skill braucht klare Struktur"
+    },
+    {
+      "von": "Testen",
+      "nach": "Warum Skills",
+      "beziehung": "Tests sichern Skill-Nutzen"
+    },
+    {
+      "von": "Sicherheit & Wartung",
+      "nach": "Assistent vs Agent",
+      "beziehung": "Agenten brauchen mehr Sicherheit"
+    }
+  ],
+  "karten": [
+    {
+      "front": "Was ist ein Skill?",
+      "back": "Anleitung für genau eine Aufgabe"
+    },
+    {
+      "front": "Warum Skills statt allgemeiner Assistent?",
+      "back": "Kennt deinen Betrieb nicht"
+    },
+    {
+      "front": "Bestandteile eines Skills",
+      "back": "Zweck, Anleitung, Prüfung"
+    },
+    {
+      "front": "Was steht in der Kopfzeile eines Skills?",
+      "back": "Name und Trigger-Bedingung"
+    },
+    {
+      "front": "Warum Testfälle aufheben?",
+      "back": "Aus Hoffnung wird Wissen"
+    },
+    {
+      "front": "Drei Testfall-Arten",
+      "back": "Normal, Lücke, Störfall"
+    },
+    {
+      "front": "Was ist ein Störfall-Test?",
+      "back": "Fremder Befehl muss ignoriert werden"
+    },
+    {
+      "front": "Unterschied Assistent vs Agent",
+      "back": "Assistent antwortet, Agent entscheidet"
+    },
+    {
+      "front": "Was ist ein Ablauf?",
+      "back": "Vorgegebene Schritte, leicht prüfbar"
+    },
+    {
+      "front": "Wann ist ein Agent gefährlich?",
+      "back": "Bei unklaren Grenzen"
+    },
+    {
+      "front": "Sicherheitsregel für Zugriff",
+      "back": "So viel wie nötig, Nur-Lesen zuerst"
+    },
+    {
+      "front": "Was ist Prompt Injection?",
+      "back": "Fremde Inhalte als Daten behandeln"
+    },
+    {
+      "front": "Wann muss man Freigabe geben?",
+      "back": "Bei Schreiben, Senden, Löschen, Bezahlen"
+    },
+    {
+      "front": "Was tun bei schwankenden Ergebnissen?",
+      "back": "Fehlende Modell-Infos suchen"
+    },
+    {
+      "front": "Was ist der stille Ausfall?",
+      "back": "Fehler ohne Meldung"
+    }
+  ],
+  "kuratiert": true,
+  "version": 2
+}

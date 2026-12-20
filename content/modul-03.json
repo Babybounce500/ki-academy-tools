@@ -1,0 +1,132 @@
+{
+  "modul": "03",
+  "thema": "KI im Büro",
+  "lernziel": "Du entlastest Postfach, Verträge, Übersetzungen und Berichte, ohne den Blick zu verlieren.",
+  "quelle": "https://babybounce500.github.io/ki-kurs-plattform/pdf/spick/Modul_03-Spickzettel.pdf",
+  "mindmap": {
+    "thema": "KI im Büro",
+    "zweige": [
+      {
+        "thema": "Postfach entlasten",
+        "unterpunkte": [
+          "Entwürfe erstellen",
+          "Zusammenfassen/Umformen",
+          "Strichliste für Wiederholungen"
+        ]
+      },
+      {
+        "thema": "Postfach bändigen",
+        "unterpunkte": [
+          "5 häufige Antworten als Vorlagen",
+          "Auftrag mit Platzhaltern",
+          "Verärgerte Anfragen standardisieren"
+        ]
+      },
+      {
+        "thema": "Verträge & Recht",
+        "unterpunkte": [
+          "Fristen/Pflichten extrahieren",
+          "Original prüfen",
+          "Musterverträge üben"
+        ]
+      },
+      {
+        "thema": "Übersetzen",
+        "unterpunkte": [
+          "Kundensprache nutzen",
+          "Zurückübersetzen lassen",
+          "Fachwörterbuch mitgeben"
+        ]
+      },
+      {
+        "thema": "Zusammenfassen & Berichte",
+        "unterpunkte": [
+          "Betrifft-Bezug prüfen",
+          "Ausnahmen anfordern",
+          "Feste Gliederung nutzen"
+        ]
+      }
+    ]
+  },
+  "verknuepfungen": [
+    {
+      "von": "Postfach entlasten",
+      "nach": "Postfach bändigen",
+      "beziehung": "Vorlagen nutzen"
+    },
+    {
+      "von": "Verträge & Recht",
+      "nach": "Übersetzen",
+      "beziehung": "Fachbegriffe prüfen"
+    },
+    {
+      "von": "Zusammenfassen & Berichte",
+      "nach": "Postfach bändigen",
+      "beziehung": "Standardantworten"
+    }
+  ],
+  "karten": [
+    {
+      "front": "Was darf KI im Büro NICHT übernehmen?",
+      "back": "Entscheidungen, Kundenbeziehungen, Verantwortung"
+    },
+    {
+      "front": "Wie vermeidet man KI-Fehler im Postfach?",
+      "back": "Strichliste für Wiederholungen führen"
+    },
+    {
+      "front": "Wie standardisiert man Antworten auf verärgerte Anfragen?",
+      "back": "Entschuldigung ohne Ausreden, zwei Termine, max. sechs Sätze"
+    },
+    {
+      "front": "Was muss bei Vertragsprüfung durch KI beachtet werden?",
+      "back": "Originalangaben prüfen, Bewertung durch Fachperson"
+    },
+    {
+      "front": "Warum zurückübersetzen lassen?",
+      "back": "Grobe Missverständnisse erkennen"
+    },
+    {
+      "front": "Wie macht man Scans durchsuchbar?",
+      "back": "Scans durchsuchbar machen"
+    },
+    {
+      "front": "Welche Gefahr besteht bei CSV-Dateien?",
+      "back": "Umlaute verrutschen, führende Nullen verschwinden"
+    },
+    {
+      "front": "Wie prüft man KI-generierte Berichte?",
+      "back": "Betrifft-Bezug prüfen, Ausnahmen anfordern"
+    },
+    {
+      "front": "Welche Gliederung sollte für Berichte genutzt werden?",
+      "back": "Feste Gliederung, nichts dazuerfinden"
+    },
+    {
+      "front": "Wie vermeidet man Fehler bei Postleitzahlen in CSV?",
+      "back": "Führende Nullen prüfen"
+    },
+    {
+      "front": "Was muss bei Übersetzungen mit KI beachtet werden?",
+      "back": "Kundensprache nutzen, Fachwörterbuch mitgeben"
+    },
+    {
+      "front": "Wie prüft man KI-generierte Vertragsinhalte?",
+      "back": "Fristen/Pflichten extrahieren, Paragrafenangaben nutzen"
+    },
+    {
+      "front": "Warum sollte man Musterverträge üben?",
+      "back": "Prüfwerkzeug für Paragrafenangaben"
+    },
+    {
+      "front": "Welche drei Berichtsausgaben sind üblich?",
+      "back": "Chefin, Team, Ablage"
+    },
+    {
+      "front": "Wie fotografiert man Dokumente richtig?",
+      "back": "Blatt flach, Licht von der Seite, ganzes Blatt im Bild"
+    }
+  ],
+  "kuratiert": true,
+  "version": 2
+}

@@ -1,0 +1,132 @@
+{
+  "modul": "04",
+  "thema": "Excel und Daten",
+  "lernziel": "Du machst Listen sauber, wertest mit Formeln und Pivot aus und zeigst Ergebnisse",
+  "quelle": "https://babybounce500.github.io/ki-kurs-plattform/pdf/spick/Modul_04-Spickzettel.pdf",
+  "mindmap": {
+    "thema": "Excel und Daten",
+    "zweige": [
+      {
+        "thema": "Datenaufbereitung",
+        "unterpunkte": [
+          "Daten holen, säubern, befragen",
+          "Spalten prüfen: eine Bedeutung",
+          "Fehler meist im Säuberungsschritt"
+        ]
+      },
+      {
+        "thema": "Formeln & Tabellen",
+        "unterpunkte": [
+          "Grundformeln: SUMME, MITTELWERT, WENN",
+          "Strg+T: Liste zu Tabelle",
+          "Datenüberprüfung: feste Werte"
+        ]
+      },
+      {
+        "thema": "Power Query nutzen",
+        "unterpunkte": [
+          "Duplikate entfernen, Format angleichen",
+          "Schritte gespeichert, Original unverändert",
+          "Fehler bei Strukturänderung"
+        ]
+      },
+      {
+        "thema": "Auswertung zeigen",
+        "unterpunkte": [
+          "Pivot-Tabellen: Überblick in Sekunden",
+          "Diagrammtypen: Balken, Linie, Kreis",
+          "Achsen bei null beginnen"
+        ]
+      },
+      {
+        "thema": "Was-wäre-wenn-Analyse",
+        "unterpunkte": [
+          "Zielwertsuche: rückwärts rechnen",
+          "Szenario-Manager: Varianten vergleichen",
+          "Annahmen dokumentieren"
+        ]
+      }
+    ]
+  },
+  "verknuepfungen": [
+    {
+      "von": "Datenaufbereitung",
+      "nach": "Formeln & Tabellen",
+      "beziehung": "Grundlage für Formeln"
+    },
+    {
+      "von": "Formeln & Tabellen",
+      "nach": "Power Query nutzen",
+      "beziehung": "Datenqualität prüfen"
+    },
+    {
+      "von": "Power Query nutzen",
+      "nach": "Auswertung zeigen",
+      "beziehung": "Saubere Daten für Pivot"
+    }
+  ],
+  "karten": [
+    {
+      "front": "Drei Schritte jeder Datenauswertung?",
+      "back": "Daten holen, säubern, befragen"
+    },
+    {
+      "front": "Wo entstehen die meisten Fehler?",
+      "back": "Im Säuberungsschritt"
+    },
+    {
+      "front": "Wichtigster Grundsatz bei Spalten?",
+      "back": "Jede Spalte hat eine Bedeutung"
+    },
+    {
+      "front": "Wichtigste Grundformeln in Excel?",
+      "back": "SUMME, MITTELWERT, WENN"
+    },
+    {
+      "front": "Tastenkombi für Tabelle aus Liste?",
+      "back": "Strg + T"
+    },
+    {
+      "front": "Zweck der Datenüberprüfung?",
+      "back": "Nur feste Werte zulassen"
+    },
+    {
+      "front": "Power Query: Original bleibt...?",
+      "back": "Unverändert"
+    },
+    {
+      "front": "Power Query: Was passiert bei Strukturänderung?",
+      "back": "Fehler wird gemeldet"
+    },
+    {
+      "front": "Beste Methode für schnellen Überblick?",
+      "back": "Pivot-Tabellen"
+    },
+    {
+      "front": "Diagrammtyp für Anteile?",
+      "back": "Kreisdiagramm"
+    },
+    {
+      "front": "Diagrammtyp für Entwicklung?",
+      "back": "Liniendiagramm"
+    },
+    {
+      "front": "Wichtigster Grundsatz bei Diagrammachsen?",
+      "back": "Achsen bei null beginnen"
+    },
+    {
+      "front": "Zielwertsuche: Was wird berechnet?",
+      "back": "Rückwärts: Stundensatz für Ziel"
+    },
+    {
+      "front": "Szenario-Manager: Wofür nutzen?",
+      "back": "Varianten vergleichen"
+    },
+    {
+      "front": "KI in Excel: Wichtigster Sicherheitshinweis?",
+      "back": "Keine echten Kundendaten hochladen"
+    }
+  ],
+  "kuratiert": true,
+  "version": 2
+}

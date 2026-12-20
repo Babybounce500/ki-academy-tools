@@ -1,0 +1,127 @@
+{
+  "modul": "06",
+  "thema": "Anwendungsfälle",
+  "lernziel": "Du findest den Vorgang, der sich lohnt, misst vorher und startest einen Piloten mit klaren",
+  "quelle": "https://babybounce500.github.io/ki-kurs-plattform/pdf/spick/Modul_06-Spickzettel.pdf",
+  "mindmap": {
+    "thema": "Anwendungsfälle identifizieren",
+    "zweige": [
+      {
+        "thema": "Vorbereitung",
+        "unterpunkte": [
+          "Vorgang lohnt sich",
+          "Pilot mit Grenzen",
+          "Prüffilter anwenden"
+        ]
+      },
+      {
+        "thema": "Landkarte erstellen",
+        "unterpunkte": [
+          "Drei-Spalten-Modell",
+          "Zeitfresser an Übergängen",
+          "Tägliche Vorgänge prüfen"
+        ]
+      },
+      {
+        "thema": "Branchenideen nutzen",
+        "unterpunkte": [
+          "Praxis/Studio: FAQ + Termine",
+          "Handwerk: Sprachnotiz zu Angebot",
+          "Handel: Shop-Suchen analysieren"
+        ]
+      },
+      {
+        "thema": "Pilot durchführen",
+        "unterpunkte": [
+          "1 Vorgang, kleines Team, 4 Wochen",
+          "Menschliche Freigabe Pflicht",
+          "Ausbauen/ändern/beenden"
+        ]
+      },
+      {
+        "thema": "Nein sagen lernen",
+        "unterpunkte": [
+          "Ablauf erklären können",
+          "Einfache Regeln statt KI",
+          "Schwere Fehler meiden"
+        ]
+      }
+    ]
+  },
+  "verknuepfungen": [
+    {
+      "von": "Vorbereitung",
+      "nach": "Landkarte erstellen",
+      "beziehung": "Grundlage für Ablaufanalyse"
+    },
+    {
+      "von": "Landkarte erstellen",
+      "nach": "Branchenideen nutzen",
+      "beziehung": "Übertragbare Muster finden"
+    }
+  ],
+  "karten": [
+    {
+      "front": "Was misst man vor Pilotstart?",
+      "back": "Zehn echte Vorgänge stoppen"
+    },
+    {
+      "front": "Wann ist ein Vorgang Kandidat?",
+      "back": "Täglich wiederkehrend mit gleichen Schritten"
+    },
+    {
+      "front": "Drei Spalten der Landkarte?",
+      "back": "Kommt rein, wird bearbeitet, geht raus"
+    },
+    {
+      "front": "Wo sitzen Zeitfresser?",
+      "back": "An Übergängen zwischen Spalten"
+    },
+    {
+      "front": "Branchenidee für Handwerk?",
+      "back": "Sprachnotiz wird Gesprächsnotiz + Angebot"
+    },
+    {
+      "front": "Branchenidee für Handel?",
+      "back": "Shop-Suchen ohne Treffer = Marktforschung"
+    },
+    {
+      "front": "Prüffilter: Wann lohnt sich KI?",
+      "back": "Ablauf erklärt, einfache Regel reicht nicht"
+    },
+    {
+      "front": "Pilot-Dauer und Teamgröße?",
+      "back": "4 Wochen, kleines Team"
+    },
+    {
+      "front": "Pilot-Ende: Drei Optionen?",
+      "back": "Ausbauen, ändern oder beenden"
+    },
+    {
+      "front": "Wann 'Nein' zu KI sagen?",
+      "back": "Schwere Fehler ohne Prüfmöglichkeit"
+    },
+    {
+      "front": "Was ist kein Pilot-Ende?",
+      "back": "Niederlage"
+    },
+    {
+      "front": "Voraussetzung für Pilot?",
+      "back": "Menschliche Freigabe Pflicht"
+    },
+    {
+      "front": "Prüffilter: Wann oft vorkommend?",
+      "back": "Anzahl pro Woche notieren"
+    },
+    {
+      "front": "Prüffilter: Wer prüft?",
+      "back": "Name, keine Abteilung"
+    },
+    {
+      "front": "Warum Ausgangswert messen?",
+      "back": "Erfolgsmeldung ohne Gefühl"
+    }
+  ],
+  "kuratiert": true,
+  "version": 2
+}

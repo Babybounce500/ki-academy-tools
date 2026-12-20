@@ -1,0 +1,132 @@
+{
+  "modul": "08",
+  "thema": "Coding mit KI",
+  "lernziel": "Du baust eine eigene Webseite mit HTML und CSS, veröffentlichst sie und prüfst Code mit KI.",
+  "quelle": "https://babybounce500.github.io/ki-kurs-plattform/pdf/spick/Modul_08-Spickzettel.pdf",
+  "mindmap": {
+    "thema": "Coding mit KI",
+    "zweige": [
+      {
+        "thema": "HTML-Grundlagen",
+        "unterpunkte": [
+          "HTML-Gerüst mit Tags",
+          "Code vom Assistenten erklären",
+          "Dreischritt: ändern-speichern-laden"
+        ]
+      },
+      {
+        "thema": "Veröffentlichung",
+        "unterpunkte": [
+          "GitHub-Konto mit 2FA",
+          "Repository anlegen",
+          "Pages aktivieren"
+        ]
+      },
+      {
+        "thema": "CSS-Design",
+        "unterpunkte": [
+          "HTML-Struktur vs. CSS-Aussehen",
+          "Farbwahl und Stimmung",
+          "Kontrastprüfung (Handy/Sonne)"
+        ]
+      },
+      {
+        "thema": "Responsive Design",
+        "unterpunkte": [
+          "Handy zuerst testen",
+          "Spalten: 3 (PC) → 1 (Handy)",
+          "Daumenfreundliche Knöpfe"
+        ]
+      },
+      {
+        "thema": "Fehlerbehebung",
+        "unterpunkte": [
+          "F12-Entwicklerwerkzeuge nutzen",
+          "Fehler dem Assistenten nennen",
+          "Abschnittsweise reparieren"
+        ]
+      }
+    ]
+  },
+  "verknuepfungen": [
+    {
+      "von": "HTML-Grundlagen",
+      "nach": "Veröffentlichung",
+      "beziehung": "Über index.html zu GitHub"
+    },
+    {
+      "von": "CSS-Design",
+      "nach": "Responsive Design",
+      "beziehung": "Aussehen beeinflusst Layout"
+    },
+    {
+      "von": "Fehlerbehebung",
+      "nach": "Veröffentlichung",
+      "beziehung": "Commits sichern Änderungen"
+    }
+  ],
+  "karten": [
+    {
+      "front": "Was ist HTML in Bezug auf eine Webseite?",
+      "back": "Gerüst mit Tags in spitzen Klammern"
+    },
+    {
+      "front": "Wie prüft man Code am besten mit KI?",
+      "back": "Jede Zeile einzeln erklären lassen"
+    },
+    {
+      "front": "Welche Datei ist die Startseite einer Webseite?",
+      "back": "index.html"
+    },
+    {
+      "front": "Wie aktiviert man GitHub Pages?",
+      "back": "In Einstellungen unter Pages"
+    },
+    {
+      "front": "Warum sollte man öffentliche Repos vorsichtig behandeln?",
+      "back": "Öffentlich heißt wirklich öffentlich"
+    },
+    {
+      "front": "Welche Rolle hat CSS bei einer Webseite?",
+      "back": "Definiert das Aussehen"
+    },
+    {
+      "front": "Worauf muss man bei Farbwahl achten?",
+      "back": "Ausreichender Kontrast"
+    },
+    {
+      "front": "Warum sollte man eine Seite zuerst auf dem Handy testen?",
+      "back": "Responsive Design prüfen"
+    },
+    {
+      "front": "Wie testet man die Bedienbarkeit mit Tastatur?",
+      "back": "Menü-Knopf per Tastatur bedienbar machen"
+    },
+    {
+      "front": "Wo findet man Fehlermeldungen im Browser?",
+      "back": "Konsole in Entwicklerwerkzeugen (F12)"
+    },
+    {
+      "front": "Wie repariert man Code abschnittsweise?",
+      "back": "Nur Einstieg ändern, Rest bleibt"
+    },
+    {
+      "front": "Wofür steht 2FA bei GitHub?",
+      "back": "Zwei-Faktor-Anmeldung für Sicherheit"
+    },
+    {
+      "front": "Was ist eine API?",
+      "back": "Schnittstelle für Programmkommunikation"
+    },
+    {
+      "front": "Warum sollte man API-Schlüssel nicht im Browser-Code einbinden?",
+      "back": "Schlüssel wie Kreditkarte, unsicher"
+    },
+    {
+      "front": "Was gehört in eine professionelle Webseite?",
+      "back": "Impressum und Datenschutzerklärung"
+    }
+  ],
+  "kuratiert": true,
+  "version": 2
+}

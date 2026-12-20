@@ -9,135 +9,124 @@
       {
         "thema": "Was KI-Assistenten sind",
         "unterpunkte": [
-          "Programme, die Muster aus sehr vielen Beispielen gelernt haben",
-          "Sie antworten wie ein Praktikant: schnell, sprachlich stark, ohne dein Betriebswissen",
-          "Weil sie Muster lernen, sind sie vielseitig und machen manchmal seltsame Fehler",
-          "Gut anleiten und das Ergebnis ansehen, so behandelst du ihn"
+          "Programme mit Musterlernen aus Beispielen",
+          "Antworten wie Praktikant: schnell & sprachlich stark",
+          "Fehler durch Musterlernen möglich"
         ]
       },
       {
         "thema": "Erste Schritte",
         "unterpunkte": [
-          "Auf der Website des Anbieters registrieren, E-Mail bestätigen, anmelden",
-          "Auf die richtige Adresse achten, es gibt Nachahmerseiten und Apps",
-          "Starkes eigenes Passwort und Anmeldung in zwei Schritten einschalten",
-          "Beruflich die Arbeitsadresse nehmen und klären, welches Konto dein Betrieb vorsieht"
+          "Website-Anbieter registrieren & E-Mail bestätigen",
+          "Auf richtige Adresse & Authentizität achten",
+          "Passwort & 2FA aktivieren"
         ]
       },
       {
         "thema": "Gute Aufträge schreiben",
         "unterpunkte": [
-          "Klarheit: in einem Satz sagen, was du willst",
-          "Kontext: wer du bist, für wen es ist, was schon feststeht",
-          "Struktur: die Form nennen, etwa Liste oder kurze Mail",
-          "Test: könnte eine neue Aushilfe ohne Rückfrage loslegen"
+          "Klarheit: Ziel in einem Satz",
+          "Kontext: Rolle, Empfänger, Vorwissen",
+          "Struktur: Form vorgeben (Liste/Mail)"
         ]
       },
       {
         "thema": "Ergebnisse prüfen",
         "unterpunkte": [
-          "Fakten: Namen, Zahlen, Daten und Preise einzeln ansehen",
-          "Quellen: jeden Link öffnen und nachlesen, ob dort wirklich das steht",
-          "Sinn: würdest du das unter deinem Namen verschicken",
-          "Je größer die Folgen, desto gründlicher die Prüfung"
+          "Fakten: Namen, Zahlen, Daten einzeln prüfen",
+          "Quellen: Links öffnen & Inhalte vergleichen",
+          "Sinn: Verantwortung für Inhalt übernehmen"
         ]
       },
       {
         "thema": "Daten-Ampel",
         "unterpunkte": [
-          "Grün: Öffentliches und Erfundenes, frei zum Üben",
-          "Gelb: Internes, nur im freigegebenen Geschäftskonto und ohne Namen",
-          "Rot: Passwörter, Gesundheitsdaten, Ausweise und Kundenakten bleiben draußen",
-          "Im Zweifel Rot und fragen"
-        ]
-      },
-      {
-        "thema": "Nachsteuern und üben",
-        "unterpunkte": [
-          "Die erste Antwort ist ein Angebot, kein Urteil, du darfst nachsteuern",
-          "Große Aufgaben in Schritten teilen und nach jedem Schritt korrigieren",
-          "Nutzen messen: Zeit, Menge, Qualität, auch mit Uhrzeit vor und nachher",
-          "KI an einen festen Moment hängen, etwa montags die Wochenplanung"
+          "Grün: Öffentlich & erfunden, frei nutzbar",
+          "Gelb: Intern, freigegebenes Konto, anonymisiert",
+          "Rot: Passwörter, Gesundheitsdaten, Kundenakten"
         ]
       }
     ]
   },
+  "verknuepfungen": [
+    {
+      "von": "Gute Aufträge schreiben",
+      "nach": "Ergebnisse prüfen",
+      "beziehung": "Prüfung basiert auf Auftragsqualität"
+    },
+    {
+      "von": "Daten-Ampel",
+      "nach": "Erste Schritte",
+      "beziehung": "Passwort & Datenregeln bei Anmeldung"
+    },
+    {
+      "von": "Ergebnisse prüfen",
+      "nach": "Daten-Ampel",
+      "beziehung": "Prüfung berücksichtigt Datenklasse"
+    }
+  ],
   "karten": [
     {
-      "front": "Was sind KI-Assistenten laut Spickzettel?",
-      "back": "Programme, die Muster aus sehr vielen Beispielen gelernt haben."
+      "front": "Was sind KI-Assistenten?",
+      "back": "Programme mit Musterlernen aus Beispielen"
     },
     {
-      "front": "Wie antworten KI-Assistenten typischerweise?",
-      "back": "Schnell, sprachlich stark, ohne Betriebswissen."
+      "front": "Wie antworten KI-Assistenten typisch?",
+      "back": "Schnell & sprachlich stark wie ein Praktikant"
     },
     {
-      "front": "Warum machen KI-Assistenten manchmal seltsame Fehler?",
-      "back": "Weil sie Muster lernen und vielseitig sind."
+      "front": "Warum machen KI-Assistenten Fehler?",
+      "back": "Weil sie Muster lernen und nicht Betriebswissen haben"
     },
     {
-      "front": "Wie sollte man KI-Assistenten behandeln?",
-      "back": "Gut anleiten und das Ergebnis ansehen."
+      "front": "Wie behandelt man einen KI-Assistenten richtig?",
+      "back": "Anleiten & Ergebnis prüfen"
     },
     {
-      "front": "Was ist der erste Schritt zur Nutzung eines KI-Assistenten?",
-      "back": "Auf der Website des Anbieters registrieren."
+      "front": "Erster Schritt zur Nutzung eines KI-Assistenten?",
+      "back": "Website-Anbieter registrieren & E-Mail bestätigen"
     },
     {
-      "front": "Worauf sollte man bei der Anmeldung achten?",
-      "back": "Auf die richtige Adresse achten, es gibt Nachahmerseiten und Apps."
+      "front": "Worauf bei der Anmeldung achten?",
+      "back": "Richtige Adresse & Authentizität prüfen"
     },
     {
-      "front": "Welche Sicherheitsmaßnahmen sollten bei der Anmeldung aktiviert werden?",
-      "back": "Starkes eigenes Passwort und Anmeldung in zwei Schritten."
+      "front": "Wie sichert man das Konto?",
+      "back": "Passwort & 2FA aktivieren"
     },
     {
-      "front": "Was sollte man beruflich bei der Nutzung von KI-Assistenten beachten?",
-      "back": "Die Arbeitsadresse nehmen und klären, welches Konto der Betrieb vorsieht."
+      "front": "Welche Adresse für berufliche Nutzung?",
+      "back": "Arbeitsadresse des Betriebs nutzen"
     },
     {
-      "front": "Wie schreibt man einen guten Auftrag für einen KI-Assistenten?",
-      "back": "Klarheit, Kontext, Struktur und Test."
+      "front": "Wie schreibt man einen guten KI-Auftrag?",
+      "back": "Klarheit, Kontext, Struktur, Test"
     },
     {
-      "front": "Was bedeutet Klarheit bei einem guten Auftrag?",
-      "back": "In einem Satz sagen, was man will."
+      "front": "Was bedeutet 'Klarheit' im Auftrag?",
+      "back": "Ziel in einem Satz formulieren"
     },
     {
-      "front": "Was bedeutet Kontext bei einem guten Auftrag?",
-      "back": "Wer man ist, für wen es ist und was schon feststeht."
+      "front": "Was gehört zum 'Kontext' im Auftrag?",
+      "back": "Rolle, Empfänger, Vorwissen angeben"
     },
     {
-      "front": "Was bedeutet Struktur bei einem guten Auftrag?",
-      "back": "Die Form nennen, etwa Liste oder kurze Mail."
+      "front": "Wie prüft man KI-Ergebnisse?",
+      "back": "Fakten, Quellen, Sinn & Folgen beachten"
     },
     {
-      "front": "Was bedeutet Test bei einem guten Auftrag?",
-      "back": "Könnte eine neue Aushilfe ohne Rückfrage loslegen."
+      "front": "Was prüft man bei Fakten?",
+      "back": "Namen, Zahlen, Daten einzeln kontrollieren"
     },
     {
-      "front": "Wie sollte man die Ergebnisse eines KI-Assistenten prüfen?",
-      "back": "Fakten, Quellen und Sinn prüfen."
+      "front": "Wann prüft man Quellen?",
+      "back": "Jeden Link öffnen & Inhalt vergleichen"
     },
     {
-      "front": "Was sollte man bei Fakten prüfen?",
-      "back": "Namen, Zahlen, Daten und Preise einzeln ansehen."
-    },
-    {
-      "front": "Was sollte man bei Quellen prüfen?",
-      "back": "Jeden Link öffnen und nachlesen, ob dort wirklich das steht."
-    },
-    {
-      "front": "Was bedeutet Sinn bei der Prüfung der Ergebnisse?",
-      "back": "Würde man das unter seinem Namen verschicken."
-    },
-    {
-      "front": "Was ist die Daten-Ampel?",
-      "back": "Grün: Öffentliches und Erfundenes, Gelb: Internes, Rot: Passwörter, Gesundheitsdaten, Ausweise und Kundenakten."
-    },
-    {
-      "front": "Was sollte man bei Unsicherheit bezüglich der Daten-Ampel tun?",
-      "back": "Im Zweifel Rot und fragen."
+      "front": "Was bedeutet 'Daten-Ampel'?",
+      "back": "Grün, Gelb, Rot für Datennutzung"
     }
-  ]
+  ],
+  "kuratiert": true,
+  "version": 2
 }

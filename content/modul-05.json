@@ -1,0 +1,127 @@
+{
+  "modul": "05",
+  "thema": "Content und Social Media",
+  "lernziel": "Du findest Ideen aus deinem Alltag, planst zwei feste Beiträge und prüfst Text und Bild vor",
+  "quelle": "https://babybounce500.github.io/ki-kurs-plattform/pdf/spick/Modul_05-Spickzettel.pdf",
+  "mindmap": {
+    "thema": "Content & Social Media",
+    "zweige": [
+      {
+        "thema": "Stoff finden",
+        "unterpunkte": [
+          "Alltagsmomente nutzen",
+          "Kundenfragen sammeln",
+          "Erfolgsmomente notieren"
+        ]
+      },
+      {
+        "thema": "Kanal & Taktik",
+        "unterpunkte": [
+          "Hauptkanal festlegen",
+          "Kundenbefragung nutzen",
+          "Authentizität vor Perfektion"
+        ]
+      },
+      {
+        "thema": "Beiträge gestalten",
+        "unterpunkte": [
+          "Drei erste Sätze planen",
+          "Botschaft klar formulieren",
+          "Test: Scroll-Stopp"
+        ]
+      },
+      {
+        "thema": "Bilder & Geschichten",
+        "unterpunkte": [
+          "Echte Fotos bevorzugen",
+          "Bildauftrag definieren",
+          "Geschichten strukturieren"
+        ]
+      },
+      {
+        "thema": "Planen & Messen",
+        "unterpunkte": [
+          "Feste Beiträge planen",
+          "Monatlich analysieren",
+          "Neukundenfeedback nutzen"
+        ]
+      }
+    ]
+  },
+  "verknuepfungen": [
+    {
+      "von": "Stoff finden",
+      "nach": "Beiträge gestalten",
+      "beziehung": "Inspiration für Inhalte"
+    },
+    {
+      "von": "Kanal & Taktik",
+      "nach": "Planen & Messen",
+      "beziehung": "Kanalwahl beeinflusst Reichweite"
+    }
+  ],
+  "karten": [
+    {
+      "front": "Wo findet man Content-Ideen?",
+      "back": "Alltagsmomente, Kundenfragen, Erfolgsmomente notieren"
+    },
+    {
+      "front": "Wie viele Hauptkanäle wählen?",
+      "back": "Ein Hauptkanal, höchstens ein zweiter"
+    },
+    {
+      "front": "Was ist wichtiger als Hochglanz?",
+      "back": "Authentizität (z. B. Handyvideo)"
+    },
+    {
+      "front": "Wie viele feste Beiträge pro Woche?",
+      "back": "Zwei feste Tage statt sechs Beiträge"
+    },
+    {
+      "front": "Was prüft man vor dem Posten?",
+      "back": "Rechte, Einwilligungen, Impressum"
+    },
+    {
+      "front": "Wie testet man Beitragsqualität?",
+      "back": "Laut vorlesen und Scroll-Stopp prüfen"
+    },
+    {
+      "front": "Welche drei ersten Sätze fordern?",
+      "back": "Frage, Tatsache, typischer Fehler"
+    },
+    {
+      "front": "Welche Bilder bevorzugen?",
+      "back": "Echte Fotos (Arbeit, Team, Referenzen)"
+    },
+    {
+      "front": "Wie oft analysiert man Statistiken?",
+      "back": "Monatlich drei Zahlen: gesehen, reagiert, gemeldet"
+    },
+    {
+      "front": "Was kennzeichnet man bei KI-Inhalten?",
+      "back": "KI-Erzeugtes als solches markieren"
+    },
+    {
+      "front": "Wie strukturiert man Geschichten?",
+      "back": "Jemand, Problem, Lösung, Mitnahme"
+    },
+    {
+      "front": "Welche Kanäle wählt man?",
+      "back": "Kundenbefragung: wo informieren sie sich?"
+    },
+    {
+      "front": "Was prüft man bei Bildern?",
+      "back": "Hände, Schrift, Logos, Einwilligungen"
+    },
+    {
+      "front": "Wie plant man Beiträge?",
+      "back": "Einmal im Monat Entwürfe sammeln lassen"
+    },
+    {
+      "front": "Was fragt man Neukunden?",
+      "back": "Wie sind Sie auf uns gekommen?"
+    }
+  ],
+  "kuratiert": true,
+  "version": 2
+}

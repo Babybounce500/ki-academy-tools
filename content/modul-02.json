@@ -1,0 +1,132 @@
+{
+  "modul": "02",
+  "thema": "Gute Aufträge",
+  "lernziel": "Du formulierst Aufträge mit Ziel, Kontext und Form und steuerst Ton, Länge und lange Texte.",
+  "quelle": "https://babybounce500.github.io/ki-kurs-plattform/pdf/spick/Modul_02-Spickzettel.pdf",
+  "mindmap": {
+    "thema": "Gute Aufträge für KI",
+    "zweige": [
+      {
+        "thema": "Auftragsaufbau",
+        "unterpunkte": [
+          "Ziel klar definieren",
+          "Kontext mit Hintergrund",
+          "Form vorgeben"
+        ]
+      },
+      {
+        "thema": "Modellsteuerung",
+        "unterpunkte": [
+          "Stück-für-Stück-Vorgehen",
+          "Wahrscheinlichkeit erhöhen",
+          "Zufälligkeit/Länge steuern"
+        ]
+      },
+      {
+        "thema": "Starke Aufträge",
+        "unterpunkte": [
+          "Hintergrund nennen",
+          "Anweisung präzise",
+          "Beispiel einbauen"
+        ]
+      },
+      {
+        "thema": "Vier Gewohnheiten",
+        "unterpunkte": [
+          "Ein Ziel pro Auftrag",
+          "Hintergrund immer angeben",
+          "Struktur vorgeben"
+        ]
+      },
+      {
+        "thema": "Ton und Form",
+        "unterpunkte": [
+          "Ton mit Bild beschreiben",
+          "Negativbeispiel ausschließen",
+          "Form anpassen"
+        ]
+      }
+    ]
+  },
+  "verknuepfungen": [
+    {
+      "von": "Auftragsaufbau",
+      "nach": "Starke Aufträge",
+      "beziehung": "Grundlage für starke Aufträge"
+    },
+    {
+      "von": "Modellsteuerung",
+      "nach": "Auftragsaufbau",
+      "beziehung": "Steuert Antwortqualität"
+    },
+    {
+      "von": "Vier Gewohnheiten",
+      "nach": "Starke Aufträge",
+      "beziehung": "Umsetzung starker Aufträge"
+    }
+  ],
+  "karten": [
+    {
+      "front": "Was macht einen guten KI-Auftrag aus?",
+      "back": "Ziel, Kontext und Form klar definieren"
+    },
+    {
+      "front": "Wie steuert man die Antwortlänge der KI?",
+      "back": "Mit Worten wie 'höchstens acht Sätze' im Chat"
+    },
+    {
+      "front": "Wann fragt man nach fehlenden Infos?",
+      "back": "Bei kniffligen Aufgaben vor Start"
+    },
+    {
+      "front": "Was gehört in den Hintergrund eines Auftrags?",
+      "back": "Wer du bist und für wen das Ergebnis ist"
+    },
+    {
+      "front": "Wofür dient ein Beispiel im Auftrag?",
+      "back": "Trifft den gewünschten Ton"
+    },
+    {
+      "front": "Warum ist ein Ziel pro Auftrag wichtig?",
+      "back": "Klarheit für KI und Ergebnis"
+    },
+    {
+      "front": "Wie beschreibt man den Ton der KI?",
+      "back": "Mit einem Bild, z. B. wie ein eingespieltes Team"
+    },
+    {
+      "front": "Wann nutzt man eine Tabelle?",
+      "back": "Zum Vergleichen von Daten"
+    },
+    {
+      "front": "Wie geht man bei langen Texten vor?",
+      "back": "Erst Überblick, dann Gliederung, dann Abschnitt"
+    },
+    {
+      "front": "Wann liest man die genaue Textpassage?",
+      "back": "Bei Verträgen oder kritischen Dokumenten"
+    },
+    {
+      "front": "Was ist der erste Schritt bei der Verbesserung?",
+      "back": "Fragen, lesen, gezielt ändern, nochmal prüfen"
+    },
+    {
+      "front": "Warum hilft 'Mach das besser' nicht?",
+      "back": "Zu vage – konkrete Fehler benennen"
+    },
+    {
+      "front": "Was gehört in die Vorlage nach jedem Einsatz?",
+      "back": "Handgeänderte Inhalte übernehmen"
+    },
+    {
+      "front": "Wo prüft man Zahlen und Namen?",
+      "back": "An der Quelle, nicht beim selben Modell"
+    },
+    {
+      "front": "Wofür dient eine Struktur im Auftrag?",
+      "back": "Nummerierte Punkte oder Zwischenüberschriften"
+    }
+  ],
+  "kuratiert": true,
+  "version": 2
+}
