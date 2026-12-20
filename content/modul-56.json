@@ -1,0 +1,138 @@
+{
+  "modul": "56",
+  "thema": "Wie LLMs wirklich funktionieren",
+  "lernziel": "Du verstehst, wie LLMs, Embeddings und RAG funktionieren, und kannst das an einem echten Projekt erklären.",
+  "praxis": [
+    "final-index.html (semantische Suche mit Mistral-Embeddings)",
+    "LeRAG (Single-File-RAG-Chatbot)",
+    "MCP-VEKTOR-RAG"
+  ],
+  "quelle": "E:/0-REPLIT-MD-EXPORT (LeRAG, AIBondIntelligence Memory Docs); E:/0BLUEHOST-ORGANIZED (final-index.html)",
+  "mindmap": {
+    "thema": "Wie LLMs wirklich funktionieren",
+    "zweige": [
+      {
+        "thema": "Grundprinzipien",
+        "unterpunkte": [
+          "Tokenisierung: Text → Zahlen",
+          "Transformer-Architektur: Attention-Mechanismus",
+          "Training: Vorhersage nächster Token"
+        ]
+      },
+      {
+        "thema": "Embeddings & Vektoren",
+        "unterpunkte": [
+          "Semantische Kodierung: Bedeutung → Zahlenraum",
+          "Dimensionsreduktion: 1024D → 512D",
+          "Ähnlichkeitssuche: Kosinus-Distanz"
+        ]
+      },
+      {
+        "thema": "Retrieval-Augmented Generation",
+        "unterpunkte": [
+          "Retrieval: Relevante Chunks finden",
+          "Augmentation: Kontext vor Modell",
+          "Guardrails: Keine Rohdaten senden"
+        ]
+      },
+      {
+        "thema": "Proxy-Architektur",
+        "unterpunkte": [
+          "Serverseitige Key-Injektion",
+          "Multi-Modell-Routing",
+          "Statische Client-Dateien"
+        ]
+      },
+      {
+        "thema": "Deployment & Skalierung",
+        "unterpunkte": [
+          "Single-File-Apps",
+          "Offline-Fähigkeit",
+          "Proxy-Ausfall-Handling"
+        ]
+      }
+    ]
+  },
+  "verknuepfungen": [
+    {
+      "von": "Embeddings & Vektoren",
+      "nach": "Retrieval-Augmented Generation",
+      "beziehung": "Grundlage für semantische Suche"
+    },
+    {
+      "von": "Proxy-Architektur",
+      "nach": "Retrieval-Augmented Generation",
+      "beziehung": "Modellwahl und Key-Management"
+    },
+    {
+      "von": "Grundprinzipien",
+      "nach": "Proxy-Architektur",
+      "beziehung": "Transformer-Modelle als Basis für Proxy-Routing"
+    }
+  ],
+  "karten": [
+    {
+      "front": "Was ist Tokenisierung?",
+      "back": "Aufteilung von Text in sinnvolle Einheiten (Wörter/Teile) für numerische Verarbeitung."
+    },
+    {
+      "front": "Warum sind Transformer besser als RNNs?",
+      "back": "Parallelisierung durch Attention-Mechanismus, keine sequentielle Abhängigkeit."
+    },
+    {
+      "front": "Was macht die Attention-Schicht?",
+      "back": "Berechnet Gewichte zwischen Tokens für kontextabhängige Bedeutung."
+    },
+    {
+      "front": "Wie funktioniert ein Embedding?",
+      "back": "Dichte Vektordarstellung eines Tokens/Wortes im semantischen Raum."
+    },
+    {
+      "front": "Was ist ein Vektorraum?",
+      "back": "Mehrdimensionaler Raum, in dem ähnliche Wörter nah beieinander liegen."
+    },
+    {
+      "front": "Wie misst man Ähnlichkeit zwischen Vektoren?",
+      "back": "Kosinus-Ähnlichkeit oder euklidische Distanz."
+    },
+    {
+      "front": "Was ist RAG?",
+      "back": "Retrieval-Augmented Generation: Externe Daten vor Modell-Eingabe einbinden."
+    },
+    {
+      "front": "Warum RAG statt reinem LLM?",
+      "back": "Aktualität, Faktencheck, Domänenwissen ohne Retraining."
+    },
+    {
+      "front": "Was sind Guardrails in RAG?",
+      "back": "Mechanismen, um irrelevante/geheime Daten auszufiltern."
+    },
+    {
+      "front": "Warum Proxy für API-Keys?",
+      "back": "Clientseitige Keys vermeiden, serverseitige Injektion sicherer."
+    },
+    {
+      "front": "Wie funktioniert Multi-Modell-Routing?",
+      "back": "Proxy wählt Modell (OpenAI/Claude/Mistral) basierend auf Anfrage."
+    },
+    {
+      "front": "Was ist ein Single-File-Deployment?",
+      "back": "Applikation als einzige HTML-Datei ohne Build-Prozess."
+    },
+    {
+      "front": "Wie skaliert RAG mit vielen Dokumenten?",
+      "back": "Chunking + Vektordatenbank + effiziente Retrieval-Algorithmen."
+    },
+    {
+      "front": "Was passiert bei Proxy-Ausfall?",
+      "back": "Fallback auf lokale Suche oder Fehlermeldung an Nutzer."
+    },
+    {
+      "front": "Wie validiert man Embedding-Dimensionen?",
+      "back": "Prüfen der Vektorlänge (z.B. 1024) und Modell-Konsistenz."
+    }
+  ],
+  "kuratiert": true,
+  "version": 2,
+  "deepdive": true
+}
