@@ -6,7 +6,7 @@
 <title>KI-Academy Tools</title>
 <style>
   body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#111418;color:#f8f9fa;margin:0;padding:2rem 1rem;}
-  main{max-width:960px;margin:0 auto;}
+  main{max-width:1100px;margin:0 auto;}
   h1{font-size:1.6rem;}
   .intro{color:#adb5bd;max-width:70ch;}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2rem;}
@@ -14,39 +14,50 @@
   .card h2{margin-top:0;font-size:1.2rem;}
   .tag{display:inline-block;font-size:.75rem;padding:.2rem .6rem;border-radius:20px;background:#5a3ec8;color:#fff;margin-bottom:.8rem;}
   .tag.c{background:#00e0ff;color:#000;}
+  .tag.g{background:#29c773;color:#000;}
   ul{padding-left:1.2rem;color:#ced4da;line-height:1.7;}
   a.btn{display:inline-block;margin-top:1rem;background:#5a3ec8;color:#fff;text-decoration:none;padding:.75rem 1.2rem;border-radius:8px;min-height:44px;box-sizing:border-box;}
   .card.c a.btn{background:#00e0ff;color:#000;}
+  .card.g a.btn{background:#29c773;color:#000;}
   footer{margin-top:2.5rem;color:#868e96;font-size:.85rem;line-height:1.6;}
 </style>
 </head>
 <body>
 <main>
   <h1>KI-Academy Tools</h1>
-  <p class="intro">Advanced-Tools für Kursteilnehmer: eigene Mindmaps und Karteikarten erstellen, bearbeiten und exportieren. Alle Tools sind mobil nutzbar.</p>
+  <p class="intro">Advanced-Tools für Kursteilnehmer: pro Modul eine Mindmap über das ganze Thema, Spickzettel als Karteikarten und ein eigenes Erinnerungsschloss-Tool. Alle Tools sind mobil nutzbar.</p>
   <div class="grid">
     <section class="card">
       <span class="tag">Mind Maps</span>
       <h2>Mind-Map-Generator</h2>
       <ul>
-        <li>JSON-Schema-generierte Struktur (SVG)</li>
+        <li>Eine Mindmap pro Modul / Thema</li>
+        <li>JSON-Schema-Generierung (SVG)</li>
         <li>Editor: Drag &amp; Drop, Inline-Text, Touch-freundlich</li>
-        <li><strong>Erinnerungsschlösser mit Etagen:</strong> EG / 1. OG / 2. OG</li>
-        <li>Etagen-Filter, Rundgang-Modus, Schloss-Grundriss</li>
         <li>Exporte: PNG, SVG, JSON, Markdown + Bibliothek</li>
       </ul>
       <a class="btn" href="mindmap-b.html">Mind Maps öffnen</a>
     </section>
     <section class="card c">
       <span class="tag c">Karteikarten</span>
-      <h2>Karteikarten-Generator</h2>
+      <h2>Spickzettel → Karteikarten</h2>
       <ul>
-        <li>JSON-Schema-basierte Generierung</li>
-        <li>3D-Flip-Card mit Deck-Navigation</li>
-        <li>Eigene Karten anlegen, Favoriten, lokal gespeichert</li>
+        <li>Spickzettel in Karteikarten verwandeln</li>
+        <li>JSON-Schema-Generierung, 3D-Flip-Card</li>
+        <li>Eigene Karten, Favoriten, lokal gespeichert</li>
         <li>Exporte: JSON, CSV, PNG, HTML</li>
       </ul>
       <a class="btn" href="karteikarten.html">Karteikarten öffnen</a>
+    </section>
+    <section class="card g">
+      <span class="tag g">Separates Tool</span>
+      <h2>Erinnerungsschloss</h2>
+      <ul>
+        <li>3D-Memory-Palace aus einem Thema generieren</li>
+        <li>Merkgeschichte und Merkhilfen</li>
+        <li>3D-Ansicht mit Labels, PNG-/Text-Export</li>
+      </ul>
+      <a class="btn" href="erinnerungsschloss.html">Schloss öffnen</a>
     </section>
   </div>
   <footer>

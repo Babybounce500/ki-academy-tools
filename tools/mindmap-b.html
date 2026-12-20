@@ -88,44 +88,6 @@
   .action-bar.show { display: flex; }
   .mm-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  /* ===== ETAGEN: Filter, Schloss-Grundriss, Rundgang ===== */
-  .map-controls { display: none; margin-top: var(--space-4); flex-direction: column; gap: var(--space-2); }
-  .map-controls.show { display: flex; }
-  .etage-filter { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; }
-  .etage-filter-label { color: var(--text-muted); font-size: 14px; }
-  .etage-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .map-controls-row { display: flex; gap: var(--space-2); flex-wrap: wrap; }
-  #castleViewBtn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-  /* Filter-/Tour-Markierungen im SVG (werden vor Export wieder entfernt) */
-  .mm-hidden { display: none; }
-  .mm-dim { opacity: .35; }
-  .mm-tour-active circle { stroke: #f59e0b; stroke-width: 4; }
-  .mm-tour-active .map-text { font-weight: 700; }
-
-  /* Schloss-Grundriss (gestapelte Etagen-Layer) */
-  .castle { width: 100%; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-2); }
-  .castle-head { text-align: center; font-size: 20px; font-weight: 700; }
-  .castle-floor { border: 1px solid var(--border); border-left: 8px solid var(--border); border-radius: var(--radius-md); padding: var(--space-3); background: var(--bg); }
-  .castle-floor-title { font-weight: 600; margin-bottom: var(--space-2); font-size: 15px; }
-  .castle-rooms { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .castle-empty { color: var(--text-muted); font-size: 14px; }
-  .room-chip { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 12px; min-height: var(--touch); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); cursor: pointer; font-family: inherit; text-align: left; color: var(--text); }
-  .room-chip:hover { border-color: var(--accent); }
-  .room-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .room-name { font-size: 16px; font-weight: 600; }
-  .room-context { font-size: 12px; color: var(--text-muted); }
-
-  /* Rundgang-Leiste (fix am unteren Rand, immer erreichbar) */
-  .tour-bar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 2400; background: var(--surface); border-top: 1px solid var(--border); box-shadow: 0 -4px 16px rgba(0,0,0,.12); padding: var(--space-3); gap: var(--space-3); align-items: center; flex-wrap: wrap; }
-  .tour-bar.show { display: flex; }
-  body.tour-active { padding-bottom: 120px; }
-  .tour-info { flex: 1; min-width: 140px; }
-  #tourProgress { font-size: 13px; color: var(--text-muted); }
-  #tourNodeName { font-size: 16px; font-weight: 600; }
-  .tour-buttons { display: flex; gap: var(--space-2); flex-wrap: wrap; }
-  .tour-buttons .btn { min-height: var(--touch); }
-
   /* ===== MINDMAP EDITOR MODE ===== */
   .mm-edit-toggle { transition: all .2s; }
   .mm-edit-toggle.active { background: var(--accent); color: #fff; border-color: var(--accent); }
@@ -134,7 +96,6 @@
   /* Touch-Geraete haben kein Hover: Editor-Buttons dort dauerhaft sichtbar */
   @media (hover: none) {
     .mm-act-btn { opacity: 1; }
-    .mm-ren-btn, .mm-etage-btn { font-size: 22px; }
   }
   .editor-mode .node-root circle { stroke: #2563eb; stroke-width: 3; stroke-dasharray: 5 3; cursor: grab; }
   .editor-mode .node-branch circle { stroke: #7c3aed; stroke-width: 3; stroke-dasharray: 5 3; cursor: grab; }
@@ -160,7 +121,6 @@
   .mm-modal-content { background: #fff; padding: 20px; border-radius: var(--radius-lg); max-width: 420px; width: 90%; box-shadow: 0 4px 24px rgba(0,0,0,.2); }
   .mm-modal-content h3 { margin-top: 0; font-size: 18px; }
   .mm-modal-content input { width: 100%; margin: 8px 0 16px; }
-  .mm-modal-content select { width: 100%; margin: 8px 0 16px; }
   .mm-modal-buttons { display: flex; gap: 8px; justify-content: flex-end; }
 
   /* ===== MOBIL: einspaltig, grosse Touch-Ziele (ab 360px) ===== */
@@ -189,24 +149,9 @@
     .map-frame { min-height: 320px; padding: var(--space-2); scroll-margin-top: 130px; }
     .empty-hint { padding: var(--space-6); }
 
-    /* Etagen-Filter: horizontal scrollbare Button-Leiste (kein Seiten-Scrollbalken) */
-    .map-controls { margin-top: var(--space-3); }
-    .etage-filter { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: var(--space-1); }
-    .etage-filter .btn, .etage-filter-label { flex-shrink: 0; }
-    .map-controls-row { flex-direction: column; }
-    .map-controls-row .btn { width: 100%; }
-
     /* Export & Aktionen: voll breite Buttons direkt unter der Karte */
     .action-bar { flex-direction: column; align-items: stretch; }
     .action-bar .btn { width: 100%; }
-
-    /* Rundgang-Leiste: Buttons voll breit */
-    .tour-bar { padding: var(--space-2) var(--space-3); gap: var(--space-2); }
-    .tour-buttons { width: 100%; }
-    .tour-buttons .btn { flex: 1; }
-    body.tour-active { padding-bottom: 180px; }
-
-    .castle-floor { padding: var(--space-2); }
 
     .mm-modal-content { padding: var(--space-4); }
     .mm-modal-buttons .btn { flex: 1; }
@@ -224,7 +169,7 @@
 <div class="page-wrap">
   <div class="header">
     <h1>🧠 Mindmap-Generator</h1>
-    <p>Thema eingeben und „Mindmap erzeugen“ starten — Ergebnis als Radial-Baum mit Etagen (EG / 1. OG / 2. OG), Etagen-Filter, Schloss-Grundriss, gefuehrtem Rundgang, Export (PNG, SVG, JSON, Markdown) und Editor.</p>
+    <p>Thema eingeben und „Mindmap erzeugen“ starten — Ergebnis als Radial-Baum, mit Export (PNG, SVG, JSON, Markdown) und Editor.</p>
   </div>
   <div class="input-row">
     <input id="topicInput" class="input" type="text" placeholder="Thema eingeben, z. B. „Nachhaltige Energie“" aria-label="Thema für die Mindmap" enterkeyhint="go" autocomplete="off" />
@@ -233,19 +178,6 @@
   <div id="mmStatus" class="mm-visually-hidden" aria-live="polite" role="status"></div>
   <div class="map-frame" id="mapFrame">
     <div class="empty-hint">Gib ein Thema ein und starte mit „Mindmap erzeugen“.</div>
-  </div>
-  <div class="map-controls" id="mapControls">
-    <div class="etage-filter" id="etageFilter" role="group" aria-label="Etagen-Filter">
-      <span class="etage-filter-label">Etage:</span>
-      <button type="button" class="btn etage-btn active" data-etage="alle">Alle</button>
-      <button type="button" class="btn etage-btn" data-etage="EG">EG</button>
-      <button type="button" class="btn etage-btn" data-etage="OG1">1. OG</button>
-      <button type="button" class="btn etage-btn" data-etage="OG2">2. OG</button>
-    </div>
-    <div class="map-controls-row">
-      <button type="button" class="btn btn-secondary" id="castleViewBtn">🏰 Schloss-Grundriss</button>
-      <button type="button" class="btn btn-secondary" id="tourStartBtn">🚶 Rundgang starten</button>
-    </div>
   </div>
   <div class="action-bar" id="mmActions">
     <button class="btn btn-secondary" onclick="exportMindmapPNG()">🖼️ PNG exportieren</button>
@@ -257,19 +189,6 @@
   </div>
 </div>
 
-<!-- Rundgang-Leiste (fix am unteren Rand) -->
-<div class="tour-bar" id="tourBar" role="region" aria-label="Gefuehrter Rundgang durch das Schloss">
-  <div class="tour-info">
-    <div id="tourProgress"></div>
-    <div id="tourNodeName"></div>
-  </div>
-  <div class="tour-buttons">
-    <button type="button" class="btn btn-secondary" id="tourPrev">← Zurück</button>
-    <button type="button" class="btn btn-primary" id="tourNext">Weiter →</button>
-    <button type="button" class="btn btn-secondary" id="tourExit">✕ Beenden</button>
-  </div>
-</div>
-
 <div class="mm-toast-container" id="mmToastContainer" aria-live="polite"></div>
 
 <!-- Modal-Dialog (Ersatz für prompt()/confirm()) -->
@@ -277,7 +196,6 @@
   <div class="mm-modal-content">
     <h3 id="mmModalTitle"></h3>
     <input type="text" id="mmModalInput" class="input" style="display:none;" aria-label="Eingabe" />
-    <select id="mmModalSelect" class="input" style="display:none;" aria-label="Auswahl"></select>
     <div class="mm-modal-buttons">
       <button class="btn btn-secondary" id="mmModalCancel">Abbrechen</button>
       <button class="btn btn-primary" id="mmModalOk">OK</button>
@@ -297,7 +215,6 @@ const topicInput = $('topicInput');
 const generateBtn = $('generateBtn');
 const mapFrame = $('mapFrame');
 const mmActions = $('mmActions');
-const mapControls = $('mapControls');
 
 function mmStatus(msg) { $('mmStatus').textContent = msg; }
 
@@ -321,11 +238,6 @@ function Toast(message, opts) {
 const apiEndpoint = 'https://glow-up-gemini.replit.app/mistral/chat';
 const selectedModel = 'mistral-small-latest';
 
-// Feste Etagen-Semantik (Plan Kap. 6/13):
-// EG = Grundlagen/Fakten/Definitionen, OG1 = Verstaendnis/Zusammenhaenge/Warum,
-// OG2 = Anwendung/Transfer/eigene Beispiele. etage ist optional.
-const ETAGE_VALUES = ['EG', 'OG1', 'OG2'];
-
 const MINDMAP_SCHEMA = {
   type: 'object',
   properties: {
@@ -337,16 +249,12 @@ const MINDMAP_SCHEMA = {
         type: 'object',
         properties: {
           name: { type: 'string', description: 'Kurzer Titel des Astes (max 3 Woerter)' },
-          etage: { type: 'string', enum: ['EG', 'OG1', 'OG2'], description: 'Optional: EG = Grundlagen/Fakten/Definitionen, OG1 = Verstaendnis/Zusammenhaenge/Warum, OG2 = Anwendung/Transfer/eigene Beispiele' },
           subbranches: {
             type: 'array',
             description: '2 bis 4 Unterpunkte zu diesem Ast',
             items: {
               type: 'object',
-              properties: {
-                name: { type: 'string', description: 'Kurzer Unterpunkt (max 4 Woerter)' },
-                etage: { type: 'string', enum: ['EG', 'OG1', 'OG2'], description: 'Optional: EG | OG1 | OG2 (Etagen-Semantik wie beim Ast)' }
-              },
+              properties: { name: { type: 'string', description: 'Kurzer Unterpunkt (max 4 Woerter)' } },
               required: ['name']
             }
           }
@@ -363,9 +271,7 @@ function createMindmapPrompt(topic) {
   return 'Erstelle eine Mindmap-Struktur zum Thema "' + topic + '". Deutsch, praegnant, keine Erklaerungen -- nur die Struktur. ' +
     'Antworte ausschliesslich mit validem JSON (kein Markdown, keine Code-Bloecke), das dem folgenden Schema entspricht:\n' +
     JSON.stringify(MINDMAP_SCHEMA) + '\n' +
-    'Regeln: 4 bis 6 branches, jeder Ast 2 bis 4 subbranches, kurze praegnante Namen. ' +
-    'Vergib bei branches und subbranches das optionale Feld "etage": "EG" fuer Grundlagen/Fakten/Definitionen (Hauptaeste sind meist EG), ' +
-    '"OG1" fuer Verstaendnis/Zusammenhaenge/Warum und "OG2" fuer Anwendung/Transfer/eigene Beispiele.';
+    'Regeln: 4 bis 6 branches, jeder Ast 2 bis 4 subbranches, kurzepraegnante Namen.';
 }
 
 async function fetchMindmapRawJson(topic) {
@@ -405,12 +311,10 @@ function validateMindmapData(data) {
   for (let i = 0; i < data.branches.length; i++) {
     const b = data.branches[i];
     if (!b || typeof b.name !== 'string' || !b.name.trim()) return 'Ast ' + i + ': Name fehlt oder ist leer';
-    if (b.etage !== undefined && ETAGE_VALUES.indexOf(b.etage) === -1) return 'Ast ' + i + ': etage muss "EG", "OG1" oder "OG2" sein';
     if (!Array.isArray(b.subbranches)) return 'Ast ' + i + ': subbranches fehlt';
     for (let j = 0; j < b.subbranches.length; j++) {
       const sub = b.subbranches[j];
       if (!sub || typeof sub.name !== 'string' || !sub.name.trim()) return 'Ast ' + i + ', Unterpunkt ' + j + ': Name fehlt oder ist leer';
-      if (sub.etage !== undefined && ETAGE_VALUES.indexOf(sub.etage) === -1) return 'Ast ' + i + ', Unterpunkt ' + j + ': etage muss "EG", "OG1" oder "OG2" sein';
     }
   }
   return null;
@@ -428,79 +332,30 @@ function parseMindmapJson(raw) {
   return data;
 }
 
-// Entfernt interne Editor-Felder (_x, _y, _editor) für Export/Bibliothek.
-// Das etage-Feld bleibt erhalten (nur wenn vorhanden).
+// Entfernt interne Editor-Felder (_x, _y, _editor) für Export/Bibliothek
 function cleanMindmapData(data) {
   return {
     topic: data.topic,
-    branches: (data.branches || []).map(b => {
-      const nb = {
-        name: b.name,
-        subbranches: (b.subbranches || []).map(sub => {
-          const ns = { name: sub.name };
-          if (sub.etage) ns.etage = sub.etage;
-          return ns;
-        })
-      };
-      if (b.etage) nb.etage = b.etage;
-      return nb;
-    })
+    branches: (data.branches || []).map(b => ({
+      name: b.name,
+      subbranches: (b.subbranches || []).map(sub => ({ name: sub.name }))
+    }))
   };
-}
-
-// ============ ETAGEN-HELPER ============
-function etageLabel(e) {
-  if (e === 'EG') return 'EG';
-  if (e === 'OG1') return '1. OG';
-  if (e === 'OG2') return '2. OG';
-  return e;
-}
-function etageColor(e) {
-  if (e === 'EG') return '#16a34a';
-  if (e === 'OG1') return '#2563eb';
-  if (e === 'OG2') return '#ea580c';
-  return '#64748b';
 }
 
 let curMindmapData = null;
 let mmEditMode = false;
-let mmEtageFilter = 'alle';   // 'alle' | 'EG' | 'OG1' | 'OG2'
-let mmCastleView = false;
-const mmTour = { active: false, steps: [], index: 0 };
 
-// Zentrale Neuzeichnung: entscheidet zwischen Kartenansicht und Schloss-Grundriss.
-function rerender() {
-  if (!curMindmapData) return;
-  if (mmCastleView) renderCastleView(curMindmapData);
-  else renderMindmapFromData(curMindmapData);
-}
-
-// ============ RENDER (Radial-Baum) ============
+// ============ RENDER ============
 function renderMindmapFromData(data) {
   const W = 1000, H = 800, cx = W / 2, cy = H / 2;
   const branches = data.branches || [];
   const n = branches.length;
   const r1 = 190, r2 = 340;
-  const filter = mmEtageFilter;
 
   // Eigenes Style-Tag im SVG, damit Exporte (PNG/SVG) ohne externe CSS auskommen.
-  const mmStyle = '<style>.node-root circle{fill:#38bdf8}.node-branch circle{fill:#9b51e0}.node-sub circle{fill:#f97316}.map-text{fill:#1a1a1a;font-size:15px;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round;font-family:sans-serif}.map-text.sub{font-size:12px;font-weight:500}.map-link{stroke:#94a3b8;stroke-width:2.5}.mm-hidden{display:none}.mm-dim{opacity:.35}.mm-tour-active circle{stroke:#f59e0b;stroke-width:4}</style>';
+  const mmStyle = '<style>.node-root circle{fill:#38bdf8}.node-branch circle{fill:#9b51e0}.node-sub circle{fill:#f97316}.map-text{fill:#1a1a1a;font-size:15px;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round;font-family:sans-serif}.map-text.sub{font-size:12px;font-weight:500}.map-link{stroke:#94a3b8;stroke-width:2.5}</style>';
   const edCls = data._editor ? ' class="editor-mode"' : '';
-
-  // Sichtbarkeit beim Etagen-Filter:
-  // - Matching-Knoten werden normal gezeichnet.
-  // - Vorfahren eines Matches (Kontext) werden gedimmt (mm-dim).
-  // - Alle anderen Knoten bekommen mm-hidden: sie bleiben im DOM und werden
-  //   vom Export-Klon wieder sichtbar (getExportSvgClone entfernt die Klassen).
-  function branchVisible(b) {
-    if (filter === 'alle') return true;
-    if (b.etage === filter) return true;
-    return (b.subbranches || []).some(function (s) { return s.etage === filter; });
-  }
-  function subVisible(s) {
-    if (filter === 'alle') return true;
-    return s.etage === filter;
-  }
 
   let s = '<svg' + edCls + ' viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg">' + mmStyle;
 
@@ -509,11 +364,7 @@ function renderMindmapFromData(data) {
     const bx = cx + r1 * Math.cos(a), by = cy + r1 * Math.sin(a);
     b._x = b._x || bx; b._y = b._y || by;
 
-    const bVis = branchVisible(b);
-    const bDim = filter !== 'alle' && b.etage !== filter;
-    const bCls = 'node-branch' + (bVis ? '' : ' mm-hidden') + (bVis && bDim ? ' mm-dim' : '');
-
-    s += '<line class="map-link' + (bVis ? (bDim ? ' mm-dim' : '') : ' mm-hidden') + '" data-from="root" data-to="branch-' + i + '" x1="' + cx + '" y1="' + cy + '" x2="' + b._x + '" y2="' + b._y + '" />';
+    s += '<line class="map-link" data-from="root" data-to="branch-' + i + '" x1="' + cx + '" y1="' + cy + '" x2="' + b._x + '" y2="' + b._y + '" />';
 
     (b.subbranches || []).forEach((sub, j) => {
       const sa = (b.subbranches || []).length > 1
@@ -522,40 +373,19 @@ function renderMindmapFromData(data) {
       const sx = cx + r2 * Math.cos(sa), sy = cy + r2 * Math.sin(sa);
       sub._x = sub._x || sx; sub._y = sub._y || sy;
 
-      const sVis = subVisible(sub);
-      const linkVis = bVis && sVis;
-      const linkDim = bDim || (filter !== 'alle' && sub.etage !== filter);
-      const sCls = 'node-sub' + (sVis ? '' : ' mm-hidden');
-
-      s += '<line class="map-link' + (linkVis ? (linkDim ? ' mm-dim' : '') : ' mm-hidden') + '" data-from="branch-' + i + '" data-to="sub-' + i + '-' + j + '" x1="' + b._x + '" y1="' + b._y + '" x2="' + sub._x + '" y2="' + sub._y + '" />';
-      s += '<g class="' + sCls + '" data-path="sub-' + i + '-' + j + '" data-level="sub" data-i="' + i + '" data-j="' + j + '"' + (sub.etage ? ' data-etage="' + sub.etage + '"' : '') + '><circle cx="' + sub._x + '" cy="' + sub._y + '" r="6"/><text class="map-text sub" x="' + sub._x + '" y="' + (sub._y - 12) + '" text-anchor="middle">' + escapeAttr(sub.name) + '</text>' + (data._editor ? editButtonsSub(sub) : '') + '</g>';
+      s += '<line class="map-link" data-from="branch-' + i + '" data-to="sub-' + i + '-' + j + '" x1="' + b._x + '" y1="' + b._y + '" x2="' + sub._x + '" y2="' + sub._y + '" />';
+      s += '<g class="node-sub" data-path="sub-' + i + '-' + j + '" data-level="sub" data-i="' + i + '" data-j="' + j + '"><circle cx="' + sub._x + '" cy="' + sub._y + '" r="6"/><text class="map-text sub" x="' + sub._x + '" y="' + (sub._y - 12) + '" text-anchor="middle">' + escapeAttr(sub.name) + '</text>' + (data._editor ? '<text class="mm-act-btn" x="' + (sub._x + 14) + '" y="' + (sub._y + 5) + '" fill="#22c55e">+</text><text class="mm-act-btn" x="' + (sub._x + 30) + '" y="' + (sub._y + 5) + '" fill="#ef4444">×</text>' : '') + '</g>';
     });
 
-    s += '<g class="' + bCls + '" data-path="branch-' + i + '" data-level="branch" data-i="' + i + '" data-j="-1"' + (b.etage ? ' data-etage="' + b.etage + '"' : '') + '><circle cx="' + b._x + '" cy="' + b._y + '" r="10"/><text class="map-text" x="' + b._x + '" y="' + (b._y - 18) + '" text-anchor="middle">' + escapeAttr(b.name) + '</text>' + (data._editor ? editButtonsBranch(b) : '') + '</g>';
+    s += '<g class="node-branch" data-path="branch-' + i + '" data-level="branch" data-i="' + i + '" data-j="-1"><circle cx="' + b._x + '" cy="' + b._y + '" r="10"/><text class="map-text" x="' + b._x + '" y="' + (b._y - 18) + '" text-anchor="middle">' + escapeAttr(b.name) + '</text>' + (data._editor ? '<text class="mm-act-btn" x="' + (b._x + 18) + '" y="' + (b._y + 6) + '" fill="#22c55e">+</text><text class="mm-act-btn" x="' + (b._x + 36) + '" y="' + (b._y + 6) + '" fill="#ef4444">×</text>' : '') + '</g>';
   });
 
-  s += '<g class="node-root" data-path="root" data-level="root" data-i="-1" data-j="-1"><circle cx="' + cx + '" cy="' + cy + '" r="16"/><text class="map-text" x="' + cx + '" y="' + (cy - 26) + '" text-anchor="middle" style="font-size:18px;">' + escapeAttr(data.topic) + '</text>' + (data._editor ? '<text class="mm-act-btn mm-ren-btn" x="' + (cx + 46) + '" y="' + (cy + 6) + '" fill="#2563eb">✎</text><text class="mm-act-btn" x="' + (cx + 24) + '" y="' + (cy + 6) + '" fill="#22c55e">+</text>' : '') + '</g></svg>';
+  s += '<g class="node-root" data-path="root" data-level="root" data-i="-1" data-j="-1"><circle cx="' + cx + '" cy="' + cy + '" r="16"/><text class="map-text" x="' + cx + '" y="' + (cy - 26) + '" text-anchor="middle" style="font-size:18px;">' + escapeAttr(data.topic) + '</text>' + (data._editor ? '<text class="mm-act-btn" x="' + (cx + 24) + '" y="' + (cy + 6) + '" fill="#22c55e">+</text>' : '') + '</g></svg>';
 
   mapFrame.innerHTML = s;
   // Listener nach jedem Re-Render am aktuellen SVG anhaengen
   // (der alte SVG-Knoten wird verworfen).
   attachMindmapEvents();
-  if (mmTour.active) applyTourHighlight();
-}
-
-// Editor-Buttons je Knotentyp: ✎ = umbenennen (auch per Double-Tap),
-// ⚑ = Etage zuweisen, + = Kind hinzufuegen, × = entfernen.
-function editButtonsSub(sub) {
-  return '<text class="mm-act-btn mm-ren-btn" x="' + (sub._x - 12) + '" y="' + (sub._y + 5) + '" text-anchor="end" fill="#2563eb">✎</text>' +
-    '<text class="mm-act-btn mm-etage-btn" x="' + (sub._x - 30) + '" y="' + (sub._y + 5) + '" text-anchor="end" fill="#7c3aed">⚑</text>' +
-    '<text class="mm-act-btn" x="' + (sub._x + 14) + '" y="' + (sub._y + 5) + '" fill="#22c55e">+</text>' +
-    '<text class="mm-act-btn" x="' + (sub._x + 30) + '" y="' + (sub._y + 5) + '" fill="#ef4444">×</text>';
-}
-function editButtonsBranch(b) {
-  return '<text class="mm-act-btn mm-ren-btn" x="' + (b._x - 16) + '" y="' + (b._y + 6) + '" text-anchor="end" fill="#2563eb">✎</text>' +
-    '<text class="mm-act-btn mm-etage-btn" x="' + (b._x - 36) + '" y="' + (b._y + 6) + '" text-anchor="end" fill="#7c3aed">⚑</text>' +
-    '<text class="mm-act-btn" x="' + (b._x + 18) + '" y="' + (b._y + 6) + '" fill="#22c55e">+</text>' +
-    '<text class="mm-act-btn" x="' + (b._x + 36) + '" y="' + (b._y + 6) + '" fill="#ef4444">×</text>';
 }
 
 // ============ GENERATE ============
@@ -568,23 +398,16 @@ async function generateMindmap() {
   }
   generateBtn.disabled = true;
   generateBtn.textContent = '⏳ Erzeugt...';
-  if (mmTour.active) exitTour();
-  mmCastleView = false;
-  updateCastleViewBtn();
   mapFrame.innerHTML = '<div class="empty-hint">Gemini denkt nach...</div>';
   mmActions.classList.remove('show');
-  mapControls.classList.remove('show');
   mmStatus('Mindmap wird erzeugt …');
 
   try {
     const raw = await fetchMindmapRawJson(topic);
     const data = parseMindmapJson(raw);
     curMindmapData = data;
-    mmEtageFilter = 'alle';
-    updateEtageFilterButtons();
-    rerender();
+    renderMindmapFromData(data);
     mmActions.classList.add('show');
-    mapControls.classList.add('show');
     // Auf kleinen Displays die Karte in den Sichtbereich scrollen.
     mapFrame.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     Toast('Mindmap erzeugt!', { type: 'success' });
@@ -603,241 +426,19 @@ async function generateMindmap() {
 generateBtn.addEventListener('click', generateMindmap);
 topicInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') generateMindmap(); });
 
-// ============ ETAGEN-FILTER ============
-function updateEtageFilterButtons() {
-  document.querySelectorAll('.etage-btn').forEach(function (b) {
-    b.classList.toggle('active', b.dataset.etage === mmEtageFilter);
-  });
-}
-
-function setEtageFilter(f) {
-  mmEtageFilter = f;
-  updateEtageFilterButtons();
-  if (mmTour.active) exitTour(); // Filter kann Rundgang-Knoten ausblenden
-  rerender();
-}
-
-$('etageFilter').addEventListener('click', function (e) {
-  const btn = e.target.closest ? e.target.closest('.etage-btn') : null;
-  if (btn) setEtageFilter(btn.dataset.etage);
-});
-
-// ============ SCHLOSS-GRUNDRISS ============
-function updateCastleViewBtn() {
-  const btn = $('castleViewBtn');
-  btn.classList.toggle('active', mmCastleView);
-  btn.textContent = mmCastleView ? '🗺️ Kartenansicht' : '🏰 Schloss-Grundriss';
-}
-
-function setCastleView(on) {
-  mmCastleView = on;
-  if (on && mmEditMode) setEditMode(false);
-  if (on && mmTour.active) exitTour();
-  updateCastleViewBtn();
-  rerender();
-}
-
-$('castleViewBtn').addEventListener('click', function () { setCastleView(!mmCastleView); });
-
-function roomChip(name, context, path) {
-  return '<button type="button" class="room-chip" data-path="' + path + '" title="' + escapeAttr((context ? context + ' · ' : '') + name) + '">' +
-    '<span class="room-name">' + escapeHtml(name) + '</span>' +
-    '<span class="room-context">' + escapeHtml(context || '') + '</span></button>';
-}
-
-// Schloss-Grundriss: die Mindmap als gestapelte Etagen-Layer
-// (2. OG oben, EG unten), Knoten ohne Etage separat ausgewiesen.
-function renderCastleView(data) {
-  const floors = [
-    { etage: 'OG2', icon: '🟠', title: '2. OG — Anwendung / Transfer / eigene Beispiele' },
-    { etage: 'OG1', icon: '🔵', title: '1. OG — Verständnis / Zusammenhänge / Warum' },
-    { etage: 'EG', icon: '🟢', title: 'EG — Grundlagen / Fakten / Definitionen' }
-  ];
-  let h = '<div class="castle">';
-  h += '<div class="castle-head">🏰 ' + escapeHtml(data.topic) + '</div>';
-  floors.forEach(function (f) {
-    const dim = mmEtageFilter !== 'alle' && mmEtageFilter !== f.etage;
-    h += '<div class="castle-floor' + (dim ? ' mm-dim' : '') + '" style="border-left-color:' + etageColor(f.etage) + '">';
-    h += '<div class="castle-floor-title">' + f.icon + ' ' + escapeHtml(f.title) + '</div>';
-    h += '<div class="castle-rooms">';
-    let count = 0;
-    (data.branches || []).forEach(function (b, i) {
-      if (b.etage === f.etage) { h += roomChip(b.name, 'Hauptast', 'branch-' + i); count++; }
-      (b.subbranches || []).forEach(function (sub, j) {
-        if (sub.etage === f.etage) { h += roomChip(sub.name, b.name, 'sub-' + i + '-' + j); count++; }
-      });
-    });
-    if (count === 0) h += '<span class="castle-empty">Keine Knoten auf dieser Etage</span>';
-    h += '</div></div>';
-  });
-  // Knoten ohne Etage (Bestand*aeltere Maps) separat, damit nichts verloren geht
-  const rest = [];
-  (data.branches || []).forEach(function (b, i) {
-    if (!b.etage) rest.push({ name: b.name, ctx: 'Hauptast', path: 'branch-' + i });
-    (b.subbranches || []).forEach(function (sub, j) {
-      if (!sub.etage) rest.push({ name: sub.name, ctx: b.name, path: 'sub-' + i + '-' + j });
-    });
-  });
-  h += '<div class="castle-floor' + (mmEtageFilter !== 'alle' ? ' mm-dim' : '') + '" style="border-left-color:#64748b">';
-  h += '<div class="castle-floor-title">📌 Ohne Etage (' + rest.length + ')</div>';
-  h += '<div class="castle-rooms">';
-  if (rest.length === 0) h += '<span class="castle-empty">Alle Knoten haben eine Etage</span>';
-  rest.forEach(function (r) { h += roomChip(r.name, r.ctx, r.path); });
-  h += '</div></div>';
-  h += '</div>';
-  mapFrame.innerHTML = h;
-}
-
-// Klick auf einen Raum-Chip im Grundriss: zurueck zur Kartenansicht
-// und den Knoten hervorheben.
-mapFrame.addEventListener('click', function (e) {
-  if (!mmCastleView) return;
-  const chip = e.target.closest ? e.target.closest('.room-chip') : null;
-  if (!chip) return;
-  const path = chip.dataset.path;
-  mmCastleView = false;
-  mmEtageFilter = 'alle';
-  updateCastleViewBtn();
-  updateEtageFilterButtons();
-  rerender();
-  highlightPath(path);
-  mapFrame.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  mmStatus('Knoten hervorgehoben: ' + path);
-});
-
-// ============ RUNDGANG-MODUS ============
-// Geführter Rundgang durch das Schloss in Loci-Reihenfolge: EG -> 1. OG -> 2. OG.
-function buildTourSteps(data) {
-  const steps = [];
-  ['EG', 'OG1', 'OG2'].forEach(function (et) {
-    (data.branches || []).forEach(function (b, i) {
-      if (b.etage === et) steps.push({ path: 'branch-' + i, name: b.name, etage: et });
-      (b.subbranches || []).forEach(function (sub, j) {
-        if (sub.etage === et) steps.push({ path: 'sub-' + i + '-' + j, name: sub.name + ' (zu: ' + b.name + ')', etage: et });
-      });
-    });
-  });
-  return steps;
-}
-
-function countUntagged(data) {
-  let count = 0;
-  (data.branches || []).forEach(function (b) {
-    if (!b.etage) count++;
-    (b.subbranches || []).forEach(function (sub) { if (!sub.etage) count++; });
-  });
-  return count;
-}
-
-function highlightPath(path) {
-  const svg = mapFrame.querySelector('svg');
-  if (!svg) return;
-  svg.querySelectorAll('.mm-tour-active').forEach(function (el) { el.classList.remove('mm-tour-active'); });
-  if (!path) return;
-  const g = svg.querySelector('[data-path="' + path + '"]');
-  if (g) g.classList.add('mm-tour-active');
-}
-
-function applyTourHighlight() {
-  if (!mmTour.active) return;
-  highlightPath(mmTour.steps[mmTour.index].path);
-}
-
-function startTour() {
-  if (!curMindmapData) { Toast('Keine Mindmap vorhanden', { type: 'error' }); return; }
-  if (mmEditMode) setEditMode(false);
-  if (mmCastleView) setCastleView(false);
-  if (mmEtageFilter !== 'alle') {
-    mmEtageFilter = 'alle';
-    updateEtageFilterButtons();
-    rerender();
-  }
-  const steps = buildTourSteps(curMindmapData);
-  if (!steps.length) {
-    Toast('Keine Knoten mit Etage. Im Bearbeiten-Modus per ⚑-Button Etagen zuweisen.', { type: 'error' });
-    mmStatus('Rundgang nicht moeglich: keine Etagen vorhanden');
-    return;
-  }
-  mmTour.active = true;
-  mmTour.steps = steps;
-  mmTour.index = 0;
-  $('tourBar').classList.add('show');
-  document.body.classList.add('tour-active');
-  tourGo(0);
-  const untagged = countUntagged(curMindmapData);
-  if (untagged > 0) Toast(untagged + ' Knoten ohne Etage werden im Rundgang uebersprungen.', { type: 'info' });
-}
-
-function exitTour() {
-  if (!mmTour.active) return;
-  mmTour.active = false;
-  $('tourBar').classList.remove('show');
-  document.body.classList.remove('tour-active');
-  highlightPath(null);
-  mmStatus('Rundgang beendet');
-}
-
-function tourGo(i) {
-  mmTour.index = i;
-  const step = mmTour.steps[i];
-  $('tourProgress').textContent = 'Schritt ' + (i + 1) + ' / ' + mmTour.steps.length + ' · Etage ' + etageLabel(step.etage);
-  $('tourNodeName').textContent = step.name;
-  $('tourPrev').disabled = i === 0;
-  $('tourNext').disabled = i === mmTour.steps.length - 1;
-  applyTourHighlight();
-  mmStatus('Rundgang Schritt ' + (i + 1) + ' von ' + mmTour.steps.length + ': ' + step.name + ' (' + etageLabel(step.etage) + ')');
-}
-
-function tourNext() { if (mmTour.active && mmTour.index < mmTour.steps.length - 1) tourGo(mmTour.index + 1); }
-function tourPrev() { if (mmTour.active && mmTour.index > 0) tourGo(mmTour.index - 1); }
-
-$('tourStartBtn').addEventListener('click', startTour);
-$('tourNext').addEventListener('click', tourNext);
-$('tourPrev').addEventListener('click', tourPrev);
-$('tourExit').addEventListener('click', exitTour);
-
-// Tastaturbedienung des Rundgangs (Touch: Buttons in der Leiste)
-document.addEventListener('keydown', function (e) {
-  if (!mmTour.active) return;
-  if ($('mmModal').classList.contains('open')) return;
-  const tag = (e.target.tagName || '').toLowerCase();
-  if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-  if (e.key === 'Escape') { exitTour(); return; }
-  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); tourNext(); return; }
-  if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); tourPrev(); return; }
-  if (e.key === 'Enter' || e.key === ' ') {
-    if (tag === 'button' || tag === 'a') return; // native Klick-Behandlung
-    e.preventDefault();
-    tourNext();
-  }
-});
-
 // ============ EXPORT FUNCTIONS ============
-// Stellt sicher, dass die Kartenansicht (SVG) gerendert ist,
-// auch wenn gerade der Schloss-Grundriss angezeigt wird.
-function ensureMapView() {
-  if (mmCastleView) setCastleView(false);
-}
-
-// Klon des SVG ohne Editor-Buttons/-Klasse für saubere Exporte.
-// Filter-/Tour-Markierungen werden entfernt, damit der Export die volle Map zeigt.
+// Klon des SVG ohne Editor-Buttons/-Klasse für saubere Exporte
 function getExportSvgClone() {
   const svgEl = mapFrame.querySelector('svg');
   if (!svgEl) return null;
   const clone = svgEl.cloneNode(true);
   clone.classList.remove('editor-mode');
   clone.querySelectorAll('.mm-act-btn').forEach(el => el.remove());
-  clone.querySelectorAll('.mm-hidden, .mm-dim, .mm-tour-active').forEach(el => {
-    el.classList.remove('mm-hidden');
-    el.classList.remove('mm-dim');
-    el.classList.remove('mm-tour-active');
-  });
   return clone;
 }
 
 window.exportMindmapPNG = function () {
   if (!curMindmapData) { Toast('Keine Mindmap', { type: 'error' }); return; }
-  ensureMapView();
   const clone = getExportSvgClone();
   if (!clone) return;
   Toast('Erstelle PNG…', { type: 'info' });
@@ -869,7 +470,6 @@ window.exportMindmapPNG = function () {
 
 window.exportMindmapSVG = function () {
   if (!curMindmapData) return;
-  ensureMapView();
   const clone = getExportSvgClone();
   if (!clone) return;
   const a = document.createElement('a');
@@ -881,7 +481,6 @@ window.exportMindmapSVG = function () {
 
 window.exportMindmapJSON = function () {
   if (!curMindmapData) return;
-  ensureMapView();
   const a = document.createElement('a');
   a.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(cleanMindmapData(curMindmapData), null, 2));
   a.download = sanitizeFilename(curMindmapData.topic) + '-mindmap.json';
@@ -891,12 +490,11 @@ window.exportMindmapJSON = function () {
 
 window.exportMindmapMarkdown = function () {
   if (!curMindmapData) return;
-  ensureMapView();
   let md = '# 🧠 ' + curMindmapData.topic + '\n\n';
   (curMindmapData.branches || []).forEach(function (b) {
-    md += '- **' + b.name + '**' + (b.etage ? ' [' + etageLabel(b.etage) + ']' : '') + '\n';
+    md += '- **' + b.name + '**\n';
     (b.subbranches || []).forEach(function (sub) {
-      md += '  - ' + sub.name + (sub.etage ? ' [' + etageLabel(sub.etage) + ']' : '') + '\n';
+      md += '  - ' + sub.name + '\n';
     });
   });
   const a = document.createElement('a');
@@ -931,25 +529,11 @@ function mmOpenModal(opts) {
     mmModalResolve = resolve;
     $('mmModalTitle').textContent = opts.title || '';
     const input = $('mmModalInput');
-    const select = $('mmModalSelect');
     input.style.display = opts.input ? '' : 'none';
     input.value = '';
-    if (opts.select) {
-      select.innerHTML = '';
-      opts.select.forEach(function (o) {
-        const opt = document.createElement('option');
-        opt.value = o.value;
-        opt.textContent = o.label;
-        if (o.value === opts.selected) opt.selected = true;
-        select.appendChild(opt);
-      });
-      select.style.display = '';
-    } else {
-      select.style.display = 'none';
-    }
     $('mmModalOk').textContent = opts.okText || 'OK';
     $('mmModal').classList.add('open');
-    if (opts.input) input.focus(); else if (opts.select) select.focus(); else $('mmModalOk').focus();
+    if (opts.input) input.focus(); else $('mmModalOk').focus();
   });
 }
 
@@ -970,15 +554,10 @@ function mmConfirm(text) {
 
 $('mmModalOk').addEventListener('click', function () {
   const input = $('mmModalInput');
-  const select = $('mmModalSelect');
-  if (select.style.display !== 'none') { mmCloseModal(select.value); return; }
   mmCloseModal(input.style.display === 'none' ? true : input.value.trim());
 });
 $('mmModalCancel').addEventListener('click', function () { mmCloseModal(null); });
 $('mmModalInput').addEventListener('keydown', function (e) {
-  if (e.key === 'Enter') { e.preventDefault(); $('mmModalOk').click(); }
-});
-$('mmModalSelect').addEventListener('keydown', function (e) {
   if (e.key === 'Enter') { e.preventDefault(); $('mmModalOk').click(); }
 });
 $('mmModal').addEventListener('click', function (e) { if (e.target === this) mmCloseModal(null); });
@@ -987,86 +566,16 @@ document.addEventListener('keydown', function (e) {
 });
 
 // ============ EDITOR MODE ============
-function setEditMode(on) {
-  mmEditMode = on;
-  const btn = $('mmEditToggle');
-  btn.textContent = on ? '👁 Anzeigen' : '✏️ Bearbeiten';
-  btn.classList.toggle('active', on);
-  if (curMindmapData) {
-    curMindmapData._editor = on;
-    rerender();
-  }
-}
-
 window.toggleMindmapEdit = function () {
-  if (mmTour.active) exitTour();
-  if (mmCastleView) setCastleView(false);
-  setEditMode(!mmEditMode);
-};
-
-// Etage fuer einen Knoten zuweisen (ueber Select-Modal).
-function mmEtagePromptFor(level, i, j) {
-  if (!curMindmapData) return;
-  let node = null;
-  if (level === 'branch' && curMindmapData.branches[i]) node = curMindmapData.branches[i];
-  else if (level === 'sub' && curMindmapData.branches[i] && curMindmapData.branches[i].subbranches[j]) node = curMindmapData.branches[i].subbranches[j];
-  if (!node) return;
-  mmOpenModal({
-    title: 'Etage für „' + node.name + '“',
-    selected: node.etage || '',
-    select: [
-      { value: '', label: '— keine Etage —' },
-      { value: 'EG', label: 'EG — Grundlagen / Fakten / Definitionen' },
-      { value: 'OG1', label: '1. OG — Verständnis / Zusammenhänge / Warum' },
-      { value: 'OG2', label: '2. OG — Anwendung / Transfer / eigene Beispiele' }
-    ],
-    okText: 'Speichern'
-  }).then(function (val) {
-    if (val === null || !curMindmapData) return; // abgebrochen
-    if (val) node.etage = val; else delete node.etage;
-    rerender();
-    Toast('Etage gesetzt: ' + (val ? etageLabel(val) : 'keine'), { type: 'success' });
-  });
-}
-
-// Inline-Umbenennen (wird per Double-Click, Double-Tap und ✎-Button genutzt).
-function startInlineEdit(textEl, g) {
-  if (!mmEditMode || !curMindmapData) return;
-  if (document.querySelector('.mm-edit-input')) return; // bereits ein Editor aktiv
-  const level = g.dataset.level, i = parseInt(g.dataset.i), j = parseInt(g.dataset.j);
-  const oldName = textEl.textContent;
-  const bbox = textEl.getBBox();
-  const svg = mapFrame.querySelector('svg');
-  if (!svg) return;
-  const r = svg.getBoundingClientRect();
-  const vb = svg.viewBox.baseVal;
-  const inp = document.createElement('input');
-  inp.type = 'text';
-  inp.className = 'mm-edit-input';
-  inp.value = oldName;
-  inp.setAttribute('aria-label', 'Knotentext bearbeiten');
-  inp.style.left = (r.left + (bbox.x - vb.x) / vb.width * r.width) + 'px';
-  inp.style.top = (r.top + (bbox.y - vb.y) / vb.height * r.height - 2) + 'px';
-  inp.style.width = Math.max(bbox.width / vb.width * r.width + 30, 80) + 'px';
-  document.body.appendChild(inp);
-  inp.focus();
-  inp.select();
-  function finish() {
-    const val = inp.value.trim() || oldName;
-    inp.remove();
-    if (!curMindmapData) return;
-    if (level === 'root') curMindmapData.topic = val;
-    else if (level === 'branch' && curMindmapData.branches[i]) curMindmapData.branches[i].name = val;
-    else if (level === 'sub' && curMindmapData.branches[i] && curMindmapData.branches[i].subbranches[j])
-      curMindmapData.branches[i].subbranches[j].name = val;
-    rerender();
+  mmEditMode = !mmEditMode;
+  const btn = $('mmEditToggle');
+  btn.textContent = mmEditMode ? '👁 Anzeigen' : '✏️ Bearbeiten';
+  btn.classList.toggle('active', mmEditMode);
+  if (curMindmapData) {
+    curMindmapData._editor = mmEditMode;
+    renderMindmapFromData(curMindmapData);
   }
-  inp.onblur = finish;
-  inp.onkeydown = function (ev) {
-    if (ev.key === 'Enter') { ev.preventDefault(); inp.blur(); }
-    if (ev.key === 'Escape') { ev.preventDefault(); inp.value = oldName; inp.blur(); }
-  };
-}
+};
 
 let mmDragState = null;
 
@@ -1076,7 +585,7 @@ function attachMindmapEvents() {
   const svg = mapFrame.querySelector('svg');
   if (!svg) return;
 
-  // Click: + / × / ✎ / ⚑ Buttons
+  // Click: + / × Buttons
   svg.addEventListener('click', function (e) {
     if (!mmEditMode) return;
     const t = e.target;
@@ -1084,48 +593,36 @@ function attachMindmapEvents() {
     const g = t.parentElement;
     if (!g || !g.dataset.level) return;
     const level = g.dataset.level, i = parseInt(g.dataset.i), j = parseInt(g.dataset.j);
-    const label = t.textContent;
 
-    if (label === '✎') {
-      const textEl = g.querySelector('.map-text');
-      if (textEl) startInlineEdit(textEl, g);
-    } else if (label === '⚑') {
-      mmEtagePromptFor(level, i, j);
-    } else if (label === '+') {
+    if (t.textContent === '+') {
       if (level === 'root') {
         mmPrompt('Neuen Zweig:').then(function (n) {
           if (n && curMindmapData) {
-            const nb = { name: n, subbranches: [] };
-            // Bei aktivem Etagen-Filter neuen Knoten derselben Etage zuweisen,
-            // damit er nach dem Re-Render sichtbar bleibt.
-            if (mmEtageFilter !== 'alle') nb.etage = mmEtageFilter;
-            curMindmapData.branches.push(nb);
-            rerender();
+            curMindmapData.branches.push({ name: n, subbranches: [] });
+            renderMindmapFromData(curMindmapData);
           }
         });
       } else if (level === 'branch' || level === 'sub') {
         mmPrompt('Unterzweig:').then(function (n) {
           if (n && curMindmapData && curMindmapData.branches[i]) {
-            const ns = { name: n };
-            if (mmEtageFilter !== 'alle') ns.etage = mmEtageFilter;
-            curMindmapData.branches[i].subbranches.push(ns);
-            rerender();
+            curMindmapData.branches[i].subbranches.push({ name: n });
+            renderMindmapFromData(curMindmapData);
           }
         });
       }
-    } else if (label === '×') {
+    } else if (t.textContent === '×') {
       if (level === 'branch') {
         mmConfirm('Zweig entfernen?').then(function (ok) {
           if (ok && curMindmapData) {
             curMindmapData.branches.splice(i, 1);
-            rerender();
+            renderMindmapFromData(curMindmapData);
           }
         });
       } else if (level === 'sub') {
         mmConfirm('Unterzweig entfernen?').then(function (ok) {
           if (ok && curMindmapData && curMindmapData.branches[i]) {
             curMindmapData.branches[i].subbranches.splice(j, 1);
-            rerender();
+            renderMindmapFromData(curMindmapData);
           }
         });
       }
@@ -1133,32 +630,44 @@ function attachMindmapEvents() {
     e.stopPropagation();
   });
 
-  // Double-Tap (Touch): zwei kurze Taps auf denselben Knoten-Text binnen 350 ms
-  // oeffnen das Inline-Umbenennen — unabhaengig von dblclick.
-  let lastTapEl = null, lastTapTime = 0;
-  svg.addEventListener('click', function (e) {
-    if (!mmEditMode) return;
-    const t = e.target;
-    if (!t.classList || !t.classList.contains('map-text')) return;
-    if (t.closest && t.closest('.mm-act-btn')) return;
-    const now = Date.now();
-    if (lastTapEl === t && now - lastTapTime < 350) {
-      lastTapEl = null; lastTapTime = 0;
-      const g = t.parentElement;
-      if (g && g.dataset.level) startInlineEdit(t, g);
-    } else {
-      lastTapEl = t; lastTapTime = now;
-    }
-  });
-
-  // Double-click: Inline-Text bearbeiten (Desktop)
+  // Double-click: Inline-Text bearbeiten
   svg.addEventListener('dblclick', function (e) {
     if (!mmEditMode) return;
     const textEl = (e.target.classList && e.target.classList.contains('map-text')) ? e.target : null;
     if (!textEl || (e.target.closest && e.target.closest('.mm-act-btn'))) return;
     const g = textEl.parentElement;
     if (!g || !g.dataset.level) return;
-    startInlineEdit(textEl, g);
+    const level = g.dataset.level, i = parseInt(g.dataset.i), j = parseInt(g.dataset.j);
+    const oldName = textEl.textContent;
+    const bbox = textEl.getBBox();
+    const r = svg.getBoundingClientRect();
+    const vb = svg.viewBox.baseVal;
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'mm-edit-input';
+    inp.value = oldName;
+    inp.setAttribute('aria-label', 'Knotentext bearbeiten');
+    inp.style.left = (r.left + (bbox.x - vb.x) / vb.width * r.width) + 'px';
+    inp.style.top = (r.top + (bbox.y - vb.y) / vb.height * r.height - 2) + 'px';
+    inp.style.width = Math.max(bbox.width / vb.width * r.width + 30, 80) + 'px';
+    document.body.appendChild(inp);
+    inp.focus();
+    inp.select();
+    function finish() {
+      const val = inp.value.trim() || oldName;
+      inp.remove();
+      if (!curMindmapData) return;
+      if (level === 'root') curMindmapData.topic = val;
+      else if (level === 'branch' && curMindmapData.branches[i]) curMindmapData.branches[i].name = val;
+      else if (level === 'sub' && curMindmapData.branches[i] && curMindmapData.branches[i].subbranches[j])
+        curMindmapData.branches[i].subbranches[j].name = val;
+      renderMindmapFromData(curMindmapData);
+    }
+    inp.onblur = finish;
+    inp.onkeydown = function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); inp.blur(); }
+      if (ev.key === 'Escape') { ev.preventDefault(); inp.value = oldName; inp.blur(); }
+    };
   });
 
   // Drag & Drop (Pointer Events -> Maus + Touch + Pen)
